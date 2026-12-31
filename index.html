@@ -1,0 +1,1582 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Hyewon Shin — Archive 2026</title>
+<meta name="description" content="Context to Framework — Spatial branding, BX design, and curatorial archive by Hyewon Shin." />
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #111111;
+    --muted: #6e6e6e;
+    --cell: #dcdcdc;
+    --cell-hover: #d3d3d3;
+    --drawer-bg: #1d1d1d;
+    --drawer-ink: #f3f3f3;
+    --drawer-muted: #9a9a9a;
+    --hairline: 2px;
+    --pad-x: clamp(10px, 1.1vw, 18px);
+    --font: "Pretendard", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 1.5px solid var(--ink);
+    outline-offset: 2px;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* ───────── 3-Column Swiss System ───────── */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  /* ───────── Sticky Top Nav (Klikkenthéke style) ───────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 10px var(--pad-x);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    align-items: center;
+  }
+  .topbar .col-left,
+  .topbar .col-mid,
+  .topbar .col-right {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .topbar .col-mid { justify-content: flex-start; }
+  .topbar .col-right { justify-content: flex-start; gap: 14px; }
+  .topbar button, .topbar a {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .topbar .subtle-link {
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: auto;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .topbar .subtle-link:hover { color: var(--ink); }
+  .topbar .subtle-link.active { color: var(--ink); font-weight: 600; }
+
+  /* ───────── Airy White Hero Band ───────── */
+  .hero-space {
+    min-height: clamp(130px, 34vh, 360px);
+    padding: clamp(20px, 4vh, 44px) var(--pad-x) clamp(24px, 4vh, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+  .hero-tagline {
+    font-size: clamp(14px, 1.15vw, 17px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 46ch;
+    line-height: 1.5;
+  }
+  .hero-tagline span {
+    display: block;
+    color: var(--muted);
+    font-size: clamp(12px, 0.95vw, 14px);
+    margin-top: 4px;
+  }
+
+  /* ───────── Metadata Strip above Catalogue ───────── */
+  .meta-bar {
+    padding: 8px var(--pad-x) 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    align-items: center;
+  }
+  .meta-bar .filter-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .meta-bar .clear-filter {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .meta-bar .clear-filter:hover { color: var(--ink); }
+  .meta-bar .col-right {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .view-switch {
+    display: inline-flex;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .view-switch button {
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .view-switch button.active {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ───────── Catalogue Grid (Klikkenthéke gray matte tiles) ───────── */
+  .catalogue {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--hairline);
+    background: var(--bg);
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .tile {
+    position: relative;
+    background: var(--cell);
+    aspect-ratio: 1 / 1.04;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 3.8vw, 56px);
+    overflow: hidden;
+    transition: background-color 0.2s ease;
+    min-width: 0;
+    width: 100%;
+  }
+  .tile:hover { background: var(--cell-hover); }
+  .tile:active { background: #c9c9c9; }
+  .tile-media {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile-media img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tile:hover .tile-media img { transform: scale(1.025); }
+  .tile-foot {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    bottom: 9px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    font-size: 13px;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  .tile-num {
+    font-weight: 600;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .tile-label {
+    font-weight: 400;
+    color: #2f2f2f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .tile:hover .tile-label,
+  .tile:focus-visible .tile-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tile-cat {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0;
+  }
+  .tile:hover .tile-cat { opacity: 1; }
+  .tile-meta-left {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* ───────── Index Table View ───────── */
+  .index-list {
+    padding: 0 var(--pad-x) max(40px, env(safe-area-inset-bottom));
+    display: none;
+  }
+  .index-list.visible { display: block; }
+  .index-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1.4fr) minmax(0, 1fr) 110px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 13px 0;
+    border-top: 1px solid #d9d9d9;
+    font-size: 14px;
+    letter-spacing: -0.015em;
+    transition: background-color 0.15s ease;
+  }
+  .index-row:last-child { border-bottom: 1px solid #d9d9d9; }
+  .index-row:hover { background: #f4f4f4; }
+  .index-row.head {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    border-top: 1.5px solid var(--ink);
+    padding: 10px 0;
+  }
+  .index-row.head:hover { background: transparent; cursor: default; }
+  .idx-num { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .idx-title { font-weight: 600; }
+  .idx-muted { color: var(--muted); font-size: 13px; }
+  .index-preview {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 240px;
+    background: var(--cell);
+    padding: 14px;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .index-preview img { width: 100%; height: auto; max-height: 180px; object-fit: contain; margin: 0 auto; }
+
+  /* ───────── Footer ───────── */
+  .site-footer {
+    padding: 28px var(--pad-x) max(28px, env(safe-area-inset-bottom));
+    border-top: 1px solid #e5e5e5;
+    font-size: 12px;
+    color: var(--muted);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    letter-spacing: -0.01em;
+  }
+  .site-footer a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* ───────── Dark Menu Index Drawer (Exact Klikkenthéke vibe) ───────── */
+  .menu-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: var(--drawer-bg);
+    color: var(--drawer-ink);
+    overflow-y: auto;
+    padding: 10px var(--pad-x) max(48px, env(safe-area-inset-bottom));
+    display: none;
+  }
+  .menu-drawer.open { display: block; }
+  .drawer-top {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: baseline;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    padding-bottom: clamp(28px, 6vh, 64px);
+    position: sticky;
+    top: 0;
+    background: var(--drawer-bg);
+    padding-top: 2px;
+  }
+  .drawer-top button { min-height: 36px; display: inline-flex; align-items: center; }
+  .drawer-primary {
+    grid-column: 2 / 4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+  .drawer-primary button,
+  .drawer-primary a {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--drawer-ink);
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .drawer-primary .comma::after {
+    content: ",";
+    color: var(--drawer-muted);
+    margin-left: 1px;
+  }
+  .drawer-primary button:hover,
+  .drawer-primary a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .drawer-body {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+  .drawer-col-intro {
+    font-size: 13px;
+    color: var(--drawer-muted);
+    line-height: 1.6;
+    max-width: 34ch;
+  }
+  .drawer-col-intro strong { color: var(--drawer-ink); font-weight: 600; }
+  .tax-block { margin-bottom: 24px; font-size: 15px; line-height: 1.5; letter-spacing: -0.015em; }
+  .tax-head { color: var(--drawer-muted); margin-right: 8px; font-weight: 400; }
+  .tax-link {
+    font-weight: 600;
+    color: var(--drawer-ink);
+    display: inline;
+    min-height: 28px;
+  }
+  .tax-link:hover, .tax-link.active { text-decoration: underline; text-underline-offset: 3px; }
+  .tax-sep { color: var(--drawer-muted); margin-right: 6px; }
+  .drawer-projects {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid #333;
+    padding-top: 16px;
+  }
+  .drawer-proj-btn {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--drawer-ink);
+    padding: 5px 0;
+  }
+  .drawer-proj-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .drawer-proj-btn span:first-child { color: var(--drawer-muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
+
+  /* ───────── 3-Column Detail View (Exact Klikkenthéke layout) ───────── */
+  .detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: var(--bg);
+    overflow-y: auto;
+    display: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .detail-overlay.open { display: block; }
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr) minmax(0, 1fr);
+    min-height: 100vh;
+    align-items: start;
+  }
+  .detail-left {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 10px var(--pad-x) 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .detail-esc {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+  }
+  .detail-esc:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .detail-num {
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .detail-nav-btns {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .detail-nav-btns button {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .detail-nav-btns button:hover { color: var(--ink); text-decoration: underline; }
+
+  .detail-center {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    padding-bottom: max(48px, env(safe-area-inset-bottom));
+    position: relative;
+  }
+  .detail-sticky-title {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .detail-sticky-title .slide-counter {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .slide-frame {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
+    font-size: 0;
+    display: block;
+    cursor: zoom-in;
+  }
+  .slide-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-media {
+    background: var(--cell);
+    padding: clamp(20px, 3vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .doc-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ───────── Project Sub-tabs & BX Brand Book Bridge ───────── */
+  .section-tabs {
+    display: flex;
+    gap: 18px;
+    padding: 0 14px 10px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 13px;
+    letter-spacing: -0.015em;
+  }
+  .section-tabs button {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+    font-weight: 400;
+    border-bottom: 1.5px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .section-tabs button:hover { color: var(--ink); }
+  .section-tabs button.active {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom-color: var(--ink);
+  }
+  .bx-bridge {
+    display: block;
+    width: 100%;
+    position: relative;
+    cursor: pointer;
+    background: #fff;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
+    text-align: left;
+  }
+  .bx-bridge img { width: 100%; height: auto; display: block; transition: opacity 0.2s ease; }
+  .bx-bridge:hover img { opacity: 0.93; }
+  .bx-bridge-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 16px;
+    background: #1d1d1d;
+    color: #f3f3f3;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .bx-bridge-bar span.sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: #b4b4b4;
+    white-space: nowrap;
+  }
+  .chapter-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #e2e2e2;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chapter-bar::-webkit-scrollbar { display: none; }
+  .chapter-bar button {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    min-height: 32px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+    background: #fff;
+    border: 1px solid #d8d8d8;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .chapter-bar button:hover,
+  .chapter-bar button:active {
+    background: #1d1d1d;
+    color: #fff;
+    border-color: #1d1d1d;
+  }
+  .bb-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #dcdcdc;
+    padding: 2px 0;
+  }
+  .bb-spread {
+    display: block;
+    width: 100%;
+    position: relative;
+    line-height: 0;
+    cursor: zoom-in;
+    background: #fff;
+  }
+  .bb-spread img { width: 100%; height: auto; display: block; }
+  .bb-spread-no {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    font-size: 10px;
+    line-height: 1.2;
+    padding: 2px 5px;
+    background: rgba(17, 17, 17, 0.56);
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .bb-back-btn {
+    width: 100%;
+    padding: 16px;
+    background: #1d1d1d;
+    color: #f3f3f3;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .spec-action {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .detail-right {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: clamp(18px, 14vh, 180px) clamp(16px, 2.4vw, 34px) 32px;
+  }
+  .spec-table {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    row-gap: 7px;
+    column-gap: 14px;
+    font-size: 13px;
+    line-height: 1.48;
+    letter-spacing: -0.015em;
+  }
+  .spec-k { font-weight: 600; color: var(--ink); }
+  .spec-v { font-weight: 400; color: var(--ink); word-break: keep-all; }
+  .spec-v button {
+    display: inline;
+    text-decoration: none;
+  }
+  .spec-v button:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .detail-summary {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e2e2;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #2b2b2b;
+    word-break: keep-all;
+  }
+
+  /* ───────── Profile / CV / Essay inside Detail Overlay ───────── */
+  .doc-sheet {
+    background: var(--cell);
+    padding: clamp(24px, 4vw, 48px) clamp(20px, 3vw, 40px);
+    color: var(--ink);
+  }
+  .doc-sheet h2 {
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .doc-sheet h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 24px 0 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(17, 17, 17, 0.16);
+  }
+  .doc-sheet p {
+    font-size: 14px;
+    line-height: 1.72;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    margin-bottom: 12px;
+  }
+  .cv-entry {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 8px 14px;
+    padding: 7px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .cv-date { color: #4d4d4d; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .cv-role strong { font-weight: 600; display: block; margin-bottom: 2px; }
+  .portrait-frame {
+    background: var(--cell);
+    padding: clamp(24px, 4vw, 48px);
+    display: flex;
+    justify-content: center;
+  }
+  .portrait-frame img { max-width: 340px; width: 100%; height: auto; }
+
+  /* ───────── Fullscreen Slide Lightbox ───────── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(17, 17, 17, 0.96);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 84vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .lightbox-bar {
+    position: fixed;
+    top: 10px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lightbox-bar button { min-height: 36px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .lightbox-controls {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    gap: 28px;
+    color: #fff;
+    font-size: 14px;
+  }
+  .lightbox-controls button { min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* ───────── Mobile Responsive ───────── */
+  @media (max-width: 860px) {
+    .catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile-label { opacity: 1; transform: none; font-size: 11.5px; }
+    .tile-cat { display: none; }
+    .tile { padding: 18px 14px 32px; aspect-ratio: 1 / 1.08; }
+    .tile-foot { bottom: 7px; left: 8px; right: 8px; font-size: 11.5px; }
+    .tile-meta-left { gap: 6px; }
+
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-left {
+      position: sticky;
+      top: 0;
+      height: auto;
+      z-index: 12;
+      flex-direction: row;
+      align-items: center;
+      padding: 8px var(--pad-x);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .detail-sticky-title { position: static; padding: 14px var(--pad-x) 8px; }
+    .detail-right {
+      position: static;
+      max-height: none;
+      padding: 16px var(--pad-x) 24px;
+      order: 2;
+    }
+    .detail-center { order: 3; }
+
+    .drawer-top { grid-template-columns: auto 1fr; gap: 16px; }
+    .drawer-primary { grid-column: auto; }
+    .drawer-body { grid-template-columns: 1fr; gap: 22px; }
+
+    .index-row {
+      grid-template-columns: 44px minmax(0, 1fr) 74px;
+      font-size: 13px;
+    }
+    .index-row .idx-hide-sm { display: none; }
+    .site-footer { grid-template-columns: 1fr; gap: 4px; }
+    .cv-entry { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar grid-3">
+    <div class="col-left">
+      <button id="menuBtn" type="button" aria-expanded="false">Menu</button>
+    </div>
+    <div class="col-mid">
+      <button id="homeBtn" type="button">Hyewon Shin</button>
+    </div>
+    <div class="col-right">
+      <button id="yearBtn" type="button">2026</button>
+      <button id="aboutShortcut" class="subtle-link" type="button">CV / Info</button>
+    </div>
+  </header>
+
+  <!-- Calm White Breathing Space -->
+  <section class="hero-space">
+    <p class="hero-tagline">
+      Context → Framework
+      <span>Spatial branding · BX design · Curatorial archive · Seoul</span>
+    </p>
+  </section>
+
+  <!-- Catalogue Metadata Strip -->
+  <div class="meta-bar grid-3">
+    <div class="filter-indicator">
+      <span id="filterLabel">Archive</span>
+      <button id="clearFilterBtn" class="clear-filter" type="button" hidden>Reset</button>
+    </div>
+    <div id="countShown">11</div>
+    <div class="col-right">
+      <span id="countTotal">11</span>
+      <div class="view-switch" role="tablist" aria-label="View mode">
+        <button id="gridModeBtn" class="active" type="button" role="tab" aria-selected="true">Grid</button>
+        <button id="listModeBtn" type="button" role="tab" aria-selected="false">Index</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 3x3 Catalogue Grid -->
+  <main id="catalogue" class="catalogue" aria-label="Project archive grid"></main>
+
+  <!-- Alternative Swiss Index Table -->
+  <section id="indexList" class="index-list" aria-label="Project archive index"></section>
+  <div id="indexPreview" class="index-preview" aria-hidden="true"><img alt="" /></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>© 2026 Hyewon Shin (신혜원)</div>
+    <div><a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a></div>
+    <div>Kookmin Univ. Spatial Design · Seoul, KR</div>
+  </footer>
+
+  <!-- Full-Screen Dark Index Menu Drawer -->
+  <aside id="menuDrawer" class="menu-drawer" aria-hidden="true" role="dialog" aria-label="Archive Menu">
+    <div class="drawer-top">
+      <button id="closeMenuBtn" type="button">Esc</button>
+      <div class="drawer-primary">
+        <button type="button" class="comma" data-action="home">Hyewon Shin</button>
+        <button type="button" class="comma" data-action="home">Archive</button>
+        <button type="button" class="comma" data-open="010">CV &amp; Info</button>
+        <button type="button" class="comma" data-open="011">Statement</button>
+        <a href="mailto:hyewonshiin@gmail.com">Contact</a>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-col-intro">
+        <p><strong>Context to Framework.</strong> 결과물의 형태가 만들어지기까지의 맥락과 이야기에 관심이 많습니다. 질문에서 출발해 관점을 만들고, 조사한 맥락을 하나의 내러티브로 정리해 적합한 매체로 전달합니다.</p>
+        <p style="margin-top:16px;">Seoul, KR<br />hyewonshiin@gmail.com</p>
+        <div class="drawer-projects" id="drawerProjectList"></div>
+      </div>
+      <div id="taxColA"></div>
+      <div id="taxColB"></div>
+    </div>
+  </aside>
+
+  <!-- 3-Column Klikkenthéke Detail Overlay -->
+  <div id="detailOverlay" class="detail-overlay" aria-hidden="true" role="dialog" aria-label="Project detail">
+    <div class="detail-layout">
+      <div class="detail-left">
+        <button id="detailEsc" class="detail-esc" type="button">Esc</button>
+        <div id="detailNum" class="detail-num">001</div>
+        <div class="detail-nav-btns">
+          <button id="prevProjBtn" type="button">← Prev</button>
+          <button id="nextProjBtn" type="button">Next →</button>
+        </div>
+      </div>
+      <div id="detailCenter" class="detail-center"></div>
+      <div id="detailRight" class="detail-right"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Slide Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <div class="lightbox-bar">
+      <span id="lbCounter">1 / 1</span>
+      <button id="lbClose" type="button">Esc</button>
+    </div>
+    <img id="lbImg" alt="" />
+    <div class="lightbox-controls">
+      <button id="lbPrev" type="button">← Prev</button>
+      <button id="lbNext" type="button">Next →</button>
+    </div>
+  </div>
+
+<script>
+const ITEMS = [
+  {
+    id: "001",
+    kind: "project",
+    title: "bye, dealer",
+    subtitle: "by hey dealer",
+    year: "2026",
+    period: "2026.03 — 2026.11",
+    category: ["Spatial Branding", "BX Design", "Brand Strategy"],
+    roles: ["Strategy", "BI · Graphic", "Spatial Design"],
+    type: "Team (2) · Brand Experience Proposal",
+    location: "인천 중구 영종순환로 900번길 30",
+    tools: ["SketchUp", "Illustrator", "Enscape", "Figma"],
+    thumb: "assets/t01.jpg",
+    slides: [
+      "assets/p01_01.jpg",
+      "assets/p01_02.jpg",
+      "assets/p01_04.jpg",
+      "assets/p01_05.jpg",
+      "assets/p01_06.jpg",
+      "assets/p01_07.jpg",
+      "assets/p01_08.jpg",
+      "assets/p01_09.jpg",
+      "assets/p01_10.jpg",
+      "assets/p01_11.jpg"
+    ],
+    bxCover: "assets/bb_ch5_app.jpg",
+    brandbook: {
+      totalPages: 110,
+      sections: [
+        { id: "ch0", src: "assets/bb_ch0.jpg", label: "Prologue", pages: "1–10" },
+        { id: "ch1", src: "assets/bb_ch1.jpg", label: "01 Insight", pages: "11–18" },
+        { id: "ch2", src: "assets/bb_ch2.jpg", label: "02 Strategy", pages: "19–26" },
+        { id: "ch3", src: "assets/bb_ch3.jpg", label: "03 Concept", pages: "27–38" },
+        { id: "ch4a", src: "assets/bb_ch4a.jpg", label: "04 Space", pages: "39–54" },
+        { id: "ch4b", src: "assets/bb_ch4b.jpg", label: "04 Space (2)", pages: "55–68" },
+        { id: "ch4c", src: "assets/bb_ch4c.jpg", label: "04 Space (3)", pages: "69–82" },
+        { id: "ch4d", src: "assets/bb_ch4d.jpg", label: "04 Space (4)", pages: "83–96" },
+        { id: "ch5", src: "assets/bb_ch5.jpg", label: "05 Identity", pages: "101–110" }
+      ],
+      chapters: [
+        { label: "Prologue", id: "ch0" },
+        { label: "01 Insight", id: "ch1" },
+        { label: "02 Strategy", id: "ch2" },
+        { label: "03 Concept", id: "ch3" },
+        { label: "04 Space", id: "ch4a" },
+        { label: "05 Identity", id: "ch5" }
+      ]
+    },
+    summary: "중고차 판매를 단순 거래로 끝내지 않고, 함께한 시간을 정리하며 새로운 여정을 기대하는 정서적 경험으로 전환합니다. 온라인 플랫폼 hey, dealer의 감정적 영역을 오프라인 브랜드로 확장해 영종도 사이트 기반의 공간 전략(Emotional · Transition · Assurance), BI·컬러 시스템, 굿즈까지 설계했습니다. (정민혜 · 신혜원)"
+  },
+  {
+    id: "002",
+    kind: "project",
+    title: "해충 위령제 2024",
+    subtitle: "Cesco Special Pop-up Exhibition",
+    year: "2024",
+    period: "2024.03 — 2024.06",
+    category: ["Exhibition", "BX Design", "Brand Strategy"],
+    roles: ["Strategy", "Spatial Design"],
+    type: "Team (3) · Proposal",
+    location: "성수 대림창고 (가상 사이트)",
+    tools: ["SketchUp", "Illustrator", "Photoshop", "Enscape"],
+    thumb: "assets/t02.jpg",
+    slides: Array.from({length: 8}, (_, i) => `assets/p02_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "1996년 세스코가 실제로 열었던 쥐 위령제에서 출발한 팝업 전시 제안입니다. 'Briefing — GOOD BYE — Archiving — 조문객 대접장'의 장례 동선을 따라 방역 도구 전시와 몰입형 체험, 농심 누들핏 육개장 협업까지 브랜드 전문성과 위트를 결합했습니다."
+  },
+  {
+    id: "003",
+    kind: "project",
+    title: "Hotel TRADIUP — Ikseon",
+    subtitle: "Contextual Design & Signage",
+    year: "2025",
+    period: "2025.08 — 2025.11",
+    category: ["Spatial Branding", "Contextual Design", "BX Design"],
+    roles: ["Spatial Design", "Site Supervision", "BI · Graphic"],
+    type: "Internship · design studio PPM",
+    location: "서울 종로구 익선동",
+    tools: ["AutoCAD", "SketchUp", "Illustrator", "Rhino"],
+    thumb: "assets/t03.jpg",
+    slides: Array.from({length: 4}, (_, i) => `assets/p03_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "익선동 부티크 호텔 리모델링 현장에서 설계·발주·감리를 맡으며 출입문 프레임과 전통 귀장식 손잡이, 사랑방(舍廊房) 한글 사이니지를 디자인했습니다. 운현궁 장식 자료와 현판의 15° 기울기를 차용해 전통과 현대가 교차하는 브랜드 경험을 물리적 디테일로 구현했습니다."
+  },
+  {
+    id: "004",
+    kind: "project",
+    title: "Modular Display System",
+    subtitle: "Graduation Exhibition Fixtures",
+    year: "2026",
+    period: "2026.08 — 2026.10",
+    category: ["Display System", "Exhibition"],
+    roles: ["Spatial Design", "Fabrication"],
+    type: "Team (3) · Built Work",
+    location: "국민대학교 졸업전시",
+    tools: ["AutoCAD", "SketchUp", "CNC"],
+    thumb: "assets/t04.jpg",
+    slides: Array.from({length: 4}, (_, i) => `assets/p04_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "졸업전시 집기의 비용과 폐기 비효율을 줄이기 위해 제안하고 실제 전시에 구현한 모듈형 합판 집기 시스템입니다. 본드·피스·브라켓 없이 자중과 짜맞춤만으로 조립·해체·재사용할 수 있도록 설계하고, 직접 CNC 가공해 원장 로스를 최소화했습니다."
+  },
+  {
+    id: "005",
+    kind: "project",
+    title: "마주 앉다",
+    subtitle: "Editorial & Visual Research · Jeju",
+    year: "2024",
+    period: "2024.09 — 2024.12",
+    category: ["Editorial · Research", "Contextual Design", "Furniture"],
+    roles: ["Editorial", "Spatial Design", "Fabrication"],
+    type: "Team (2) · Exhibition",
+    location: "제주 제주시 조천읍 선흘리",
+    tools: ["SketchUp", "Illustrator", "InDesign"],
+    thumb: "assets/t05.jpg",
+    slides: Array.from({length: 5}, (_, i) => `assets/p05_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "제주 선흘마을 '그림 그리는 할망' 고순자 할머니의 시선과 패적낭 이야기에서 출발한 리서치·공간 작업입니다. 그림 자체보다 그림을 매개로 사람들과 나누는 대화에 주목해, 올레 미술관과 작업실 창문 앞을 잇는 소통의 의자 모듈을 제안했습니다."
+  },
+  {
+    id: "006",
+    kind: "project",
+    title: "POSTURE REVEALS ATTITUDE",
+    subtitle: "Furniture Design",
+    year: "2024",
+    period: "2024.03 — 2024.06",
+    category: ["Furniture"],
+    roles: ["Fabrication", "Spatial Design"],
+    type: "Team (2) · Built Work",
+    location: "성수 뎁센드2 갤러리 전시",
+    tools: ["Blender", "AutoCAD", "Photoshop"],
+    thumb: "assets/t06.jpg",
+    slides: Array.from({length: 4}, (_, i) => `assets/p06_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "앉는 자세가 감정과 태도를 드러낸다는 관점에서 출발한 스틸 가구 작업입니다(430 × 1045mm, 헤어라인 스테인리스 스틸 · 인조가죽). 곡선 파이프의 비례와 시선을 유도하는 구조를 탐구해 단체전 《Furniture to sit on》에서 선보였습니다."
+  },
+  {
+    id: "007",
+    kind: "project",
+    title: "1F Lobby & Bar COSMOS",
+    subtitle: "Hotel TRADIUP, Nagwon",
+    year: "2025",
+    period: "2025.07 — 2025.12",
+    category: ["Contextual Design", "Spatial Branding"],
+    roles: ["Site Supervision", "Fabrication", "Spatial Design"],
+    type: "Internship · Built Work",
+    location: "서울 종로구 낙원동",
+    tools: ["AutoCAD", "SketchUp", "Enscape"],
+    thumb: "assets/t07.jpg",
+    slides: Array.from({length: 3}, (_, i) => `assets/p07_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "낙원동 호텔 리모델링 현장에서 진행한 로비·바 공간 작업입니다. 노출된 전선관과 어우러지는 아연도금 펜던트 조명(전산볼트·캡너트·디밍 3000K)을 제작하고, 낮의 리셉션과 저녁 바의 조도·천장 그리드를 분리 설계했습니다. (사진 김동규)"
+  },
+  {
+    id: "008",
+    kind: "project",
+    title: "솔송주 헤리티지 서울",
+    subtitle: "Solssongju Flagship Proposal",
+    year: "2024",
+    period: "2024.08 — 2024.12",
+    category: ["Spatial Branding", "Brand Strategy"],
+    roles: ["Strategy", "BI · Graphic", "Spatial Design"],
+    type: "Team (3) · Flagship Proposal",
+    location: "서울 종로구 송현광장 인근",
+    tools: ["SketchUp", "Enscape"],
+    thumb: "assets/t08.jpg",
+    slides: Array.from({length: 10}, (_, i) => `assets/p08_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "500년 역사의 가양주 솔송주가 가진 전통성을 브랜드 아이덴티티로 확장한 플래그십 스토어 제안입니다. 쌓이고 갈라진 소나무 질감에서 출발한 동선과, 맨발로 재료를 느끼는 시향 공간, 전통주 문화 ‘유상곡수연’을 재해석한 물길 바를 설계했습니다."
+  },
+  {
+    id: "009",
+    kind: "project",
+    title: "Face Distorting Eyewears",
+    subtitle: "Design a Future · Object",
+    year: "2023",
+    period: "2023.07 (1개월)",
+    category: ["Object"],
+    roles: ["Object Design", "3D Modeling"],
+    type: "Individual · Concept Work",
+    location: "Speculative Scenario",
+    tools: ["Blender"],
+    thumb: "assets/t09.jpg",
+    slides: Array.from({length: 5}, (_, i) => `assets/p09_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "개성 사회가 극단으로 치달아 정형보다 비정형·비대칭을 미의 기준으로 삼는 가상의 미래 시나리오를 설정하고, 얼굴 형태 보정을 목적으로 하는 아이웨어 오브젝트(Type A · Type B)를 디자인했습니다."
+  },
+  {
+    id: "010",
+    kind: "cv",
+    title: "CV & Experience",
+    subtitle: "신혜원 · Profile",
+    year: "2026",
+    period: "2021 — 2026",
+    category: ["Profile"],
+    roles: ["Editorial", "Spatial Design"],
+    type: "Information",
+    location: "Seoul, KR",
+    tools: ["SketchUp", "Illustrator", "Enscape", "Figma", "AutoCAD", "Notion"],
+    thumb: "assets/portrait.jpg",
+    slides: []
+  },
+  {
+    id: "011",
+    kind: "essay",
+    title: "Statement",
+    subtitle: "Axis of Design",
+    year: "2026",
+    period: "Note",
+    category: ["Profile", "Editorial · Research"],
+    roles: ["Editorial"],
+    type: "Essay",
+    location: "Seoul, KR",
+    tools: [],
+    thumb: "assets/spin.jpg",
+    slides: []
+  }
+];
+
+const TAX_A = [
+  { key: "category", label: "Category" },
+  { key: "year", label: "Year" }
+];
+const TAX_B = [
+  { key: "roles", label: "Role" },
+  { key: "tools", label: "Tools" }
+];
+
+let activeFilter = null; // { key, value }
+let currentView = "grid";
+let currentDetailId = null;
+let currentSubTab = "overview"; // "overview" | "bx"
+let lbSlides = [];
+let lbIndex = 0;
+
+const $ = (s) => document.querySelector(s);
+const catalogueEl = $("#catalogue");
+const indexListEl = $("#indexList");
+const indexPreviewEl = $("#indexPreview");
+const filterLabelEl = $("#filterLabel");
+const clearFilterBtn = $("#clearFilterBtn");
+const countShownEl = $("#countShown");
+const countTotalEl = $("#countTotal");
+const menuDrawer = $("#menuDrawer");
+const detailOverlay = $("#detailOverlay");
+const lightbox = $("#lightbox");
+
+function matchesFilter(item, f) {
+  if (!f) return true;
+  if (f.key === "year") return item.year === f.value;
+  return Array.isArray(item[f.key]) && item[f.key].includes(f.value);
+}
+
+function getFiltered() {
+  return ITEMS.filter((it) => matchesFilter(it, activeFilter));
+}
+
+function pad2(n) { return String(n).padStart(2, "0"); }
+
+function renderMain() {
+  const list = getFiltered();
+  countTotalEl.textContent = pad2(ITEMS.length);
+  countShownEl.textContent = pad2(list.length);
+
+  if (activeFilter) {
+    filterLabelEl.textContent = activeFilter.value;
+    clearFilterBtn.hidden = false;
+  } else {
+    filterLabelEl.textContent = "Archive";
+    clearFilterBtn.hidden = true;
+  }
+
+  // Grid View
+  catalogueEl.innerHTML = list.map((it) => {
+    const cat = it.category[0] || "";
+    return `
+      <button type="button" class="tile" data-id="${it.id}" aria-label="${it.id} ${it.title}">
+        <div class="tile-media">
+          <img src="${it.thumb}" alt="${it.title}" loading="lazy" />
+        </div>
+        <div class="tile-foot">
+          <div class="tile-meta-left">
+            <span class="tile-num">${it.id}</span>
+            <span class="tile-label">${it.title}</span>
+          </div>
+          <span class="tile-cat">${cat}</span>
+        </div>
+      </button>`;
+  }).join("");
+
+  catalogueEl.querySelectorAll(".tile").forEach((btn) => {
+    btn.addEventListener("click", () => openDetail(btn.dataset.id));
+  });
+
+  // Index View
+  indexListEl.innerHTML = `
+    <div class="index-row head">
+      <div>No.</div>
+      <div>Title</div>
+      <div class="idx-hide-sm">Category</div>
+      <div>Period</div>
+      <div class="idx-hide-sm">Role</div>
+    </div>
+    ${list.map((it) => `
+      <button type="button" class="index-row" data-id="${it.id}" data-thumb="${it.thumb}">
+        <div class="idx-num">${it.id}</div>
+        <div class="idx-title">${it.title}</div>
+        <div class="idx-muted idx-hide-sm">${it.category.join(", ")}</div>
+        <div class="idx-muted">${it.year}</div>
+        <div class="idx-muted idx-hide-sm">${it.roles.join(", ") || it.type}</div>
+      </button>`).join("")}
+  `;
+
+  indexListEl.querySelectorAll(".index-row[data-id]").forEach((row) => {
+    row.addEventListener("click", () => openDetail(row.dataset.id));
+    row.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 860) {
+        indexPreviewEl.querySelector("img").src = row.dataset.thumb;
+        indexPreviewEl.style.display = "block";
+      }
+    });
+    row.addEventListener("mouseleave", () => {
+      indexPreviewEl.style.display = "none";
+    });
+  });
+
+  catalogueEl.style.display = currentView === "grid" ? "grid" : "none";
+  indexListEl.classList.toggle("visible", currentView === "list");
+  $("#gridModeBtn").classList.toggle("active", currentView === "grid");
+  $("#listModeBtn").classList.toggle("active", currentView === "list");
+  $("#gridModeBtn").setAttribute("aria-selected", currentView === "grid");
+  $("#listModeBtn").setAttribute("aria-selected", currentView === "list");
+}
+
+function collectTax(key) {
+  const counts = {};
+  ITEMS.forEach((it) => {
+    if (key === "year") {
+      counts[it.year] = (counts[it.year] || 0) + 1;
+    } else {
+      (it[key] || []).forEach((v) => { counts[v] = (counts[v] || 0) + 1; });
+    }
+  });
+  return Object.entries(counts).sort((a, b) => key === "year" ? b[0].localeCompare(a[0]) : b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function renderTaxonomy(container, defs) {
+  container.innerHTML = defs.map((d) => {
+    const entries = collectTax(d.key);
+    const links = entries.map(([val, cnt], idx) => {
+      const isActive = activeFilter && activeFilter.key === d.key && activeFilter.value === val;
+      return `<button type="button" class="tax-link${isActive ? " active" : ""}" data-tax="${d.key}" data-val="${val}">${val}</button>${idx < entries.length - 1 ? '<span class="tax-sep">,</span>' : ""}`;
+    }).join(" ");
+    return `<div class="tax-block"><span class="tax-head">${d.label} (${entries.length})</span>${links}</div>`;
+  }).join("");
+
+  container.querySelectorAll(".tax-link").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = { key: btn.dataset.tax, value: btn.dataset.val };
+      closeMenu();
+      closeDetail();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+
+function renderDrawer() {
+  renderTaxonomy($("#taxColA"), TAX_A);
+  renderTaxonomy($("#taxColB"), TAX_B);
+  $("#drawerProjectList").innerHTML = ITEMS.map((it) =>
+    `<button type="button" class="drawer-proj-btn" data-open="${it.id}">
+       <span><span>${it.id}</span>${it.title}</span>
+       <span style="color:#888">${it.year}</span>
+     </button>`
+  ).join("");
+  $("#drawerProjectList").querySelectorAll("[data-open]").forEach((b) => {
+    b.addEventListener("click", () => { closeMenu(); openDetail(b.dataset.open); });
+  });
+}
+
+function openMenu() {
+  renderDrawer();
+  menuDrawer.classList.add("open");
+  menuDrawer.setAttribute("aria-hidden", "false");
+  $("#menuBtn").setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+function closeMenu() {
+  menuDrawer.classList.remove("open");
+  menuDrawer.setAttribute("aria-hidden", "true");
+  $("#menuBtn").setAttribute("aria-expanded", "false");
+  if (!detailOverlay.classList.contains("open")) document.body.style.overflow = "";
+}
+
+function specRow(label, valueHtml) {
+  return `<div class="spec-k">${label}</div><div class="spec-v">${valueHtml}</div>`;
+}
+
+function openDetail(id, subTab = "overview") {
+  const it = ITEMS.find((x) => x.id === id);
+  if (!it) return;
+  currentDetailId = id;
+  currentSubTab = (subTab === "bx" && it.brandbook) ? "bx" : "overview";
+  $("#detailNum").textContent = it.id;
+
+  const center = $("#detailCenter");
+  const right = $("#detailRight");
+
+  if (it.kind === "project") {
+    const hasBB = Boolean(it.brandbook);
+    const tabsHtml = hasBB ? `
+      <div class="section-tabs" role="tablist">
+        <button type="button" data-subtab="overview" class="${currentSubTab === "overview" ? "active" : ""}">Overview (${it.slides.length})</button>
+        <button type="button" data-subtab="bx" class="${currentSubTab === "bx" ? "active" : ""}">BX · Brand Book (${it.brandbook.totalPages}p)</button>
+      </div>` : "";
+
+    if (hasBB && currentSubTab === "bx") {
+      const bb = it.brandbook;
+      center.innerHTML = `
+        <div class="detail-sticky-title">
+          <span>${it.title} — BX</span>
+          <span class="slide-counter">Brand Book · ${bb.totalPages}p</span>
+        </div>
+        ${tabsHtml}
+        <div class="chapter-bar" aria-label="Brand book chapters">
+          ${bb.chapters.map((c) => `<button type="button" data-jump="${c.id}">${c.label}</button>`).join("")}
+        </div>
+        <div class="bb-stack">
+          ${bb.sections.map((sec, i) => `
+            <div class="bb-spread" id="bb-${sec.id}" style="cursor:default">
+              <img src="${sec.src}" alt="${it.title} brand book ${sec.label} p.${sec.pages}" loading="${i < 2 ? "eager" : "lazy"}" />
+              <span class="bb-spread-no">${sec.label} · p.${sec.pages}</span>
+            </div>`).join("")}
+        </div>
+        <button type="button" class="bb-back-btn" data-subtab="overview">← Overview로 돌아가기</button>
+      `;
+      center.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(`bb-${btn.dataset.jump}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    } else {
+      const bridgeHtml = hasBB ? `
+        <button type="button" class="bx-bridge" data-subtab="bx" aria-label="Open BX Brand Book (110 pages)">
+          <img src="${it.bxCover}" alt="${it.title} BX overview — click to view Brand Book" loading="lazy" />
+          <div class="bx-bridge-bar">
+            <span>BX · Brand Book 자세히 보기 →</span>
+            <span class="sub">${it.brandbook.totalPages}p · 6 Chapters</span>
+          </div>
+        </button>` : "";
+
+      center.innerHTML = `
+        <div class="detail-sticky-title">
+          <span>${it.title}</span>
+          <span class="slide-counter">${it.slides.length}${hasBB ? "+BX" : ""} plates</span>
+        </div>
+        ${tabsHtml}
+        ${it.slides.map((src, idx) => `
+          <div class="slide-frame" data-idx="${idx}" title="Click to enlarge">
+            <img src="${src}" alt="${it.title} — plate ${idx+1}" loading="${idx < 2 ? "eager" : "lazy"}" />
+          </div>`).join("")}
+        ${bridgeHtml}
+      `;
+      center.querySelectorAll(".slide-frame").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(it.slides, Number(el.dataset.idx)));
+      });
+    }
+
+    center.querySelectorAll("[data-subtab]").forEach((btn) => {
+      btn.addEventListener("click", () => openDetail(it.id, btn.dataset.subtab));
+    });
+
+    const catBtns = it.category.map((c) => `<button type="button" data-tax="category" data-val="${c}">${c}</button>`).join(", ");
+    const toolBtns = it.tools.map((t) => `<button type="button" data-tax="tools" data-val="${t}">${t}</button>`).join(", ");
+    const bbSpec = hasBB
+      ? specRow("Brand Book", `<button type="button" class="spec-action" data-open-bx="1">${currentSubTab === "bx" ? "← Overview 보기" : `${it.brandbook.totalPages}p · 6 Chapters →`}</button>`)
+      : "";
+
+    right.innerHTML = `
+      <div class="spec-table">
+        ${specRow("Category", catBtns)}
+        ${specRow("Period", it.period)}
+        ${specRow("Role", it.roles.join(", "))}
+        ${specRow("Type", it.type)}
+        ${specRow("Location", it.location)}
+        ${specRow("Tools", toolBtns)}
+        ${bbSpec}
+      </div>
+      <p class="detail-summary">${it.summary}</p>
+      ${hasBB && currentSubTab === "bx" ? '<p class="detail-summary" style="margin-top:12px;border-top:0;padding-top:0;color:#6e6e6e;">브랜드북 전체 110페이지를 좌우 펼침(챕터별 9개 연속 스트립)으로 수록했습니다. 위 챕터 버튼으로 바로 이동할 수 있어요.</p>' : ""}
+    `;
+    right.querySelectorAll("[data-tax]").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeFilter = { key: b.dataset.tax, value: b.dataset.val };
+        closeDetail();
+        renderMain();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    const bbBtn = right.querySelector("[data-open-bx]");
+    if (bbBtn) {
+      bbBtn.addEventListener("click", () => openDetail(it.id, currentSubTab === "bx" ? "overview" : "bx"));
+    }
+  } else if (it.kind === "cv") {
+    center.innerHTML = `
+      <div class="detail-sticky-title">
+        <span>신혜원 · Hyewon Shin</span>
+        <span class="slide-counter">CV 2026</span>
+      </div>
+      <div class="portrait-frame">
+        <img src="assets/portrait.jpg" alt="Hyewon Shin portrait" />
+      </div>
+      <div class="doc-sheet">
+        <h2>Context → Framework</h2>
+        <p>결과물의 형태가 만들어지기까지의 맥락과 이야기에 관심이 많습니다. 하나의 질문에서 출발해 대상을 바라보는 관점을 만들고, 그 안의 맥락을 조사하며, 이를 하나의 내러티브로 정리하고 적합한 매체를 찾아 전달합니다.</p>
+        <p>6년 동안 디자인, 마케팅, 미술관, 작가 스튜디오, 인테리어 현장기사 등 다양한 현장을 들여다보며 ‘창작자로서 고유성 가지기’, ‘흐름과 맥락 읽기’, ‘기획의도 잘 전달하기’, ‘목표의식 뾰족하게 만들기’ 네 가지 기준을 쌓았습니다.</p>
+
+        <h3>Experience</h3>
+        <div class="cv-entry"><div class="cv-date">2025.07 — 2025.12</div><div class="cv-role"><strong>Design studio PPM | 인턴</strong>현장 기사, 자재 발주, 디자인 및 제작, 도면/모델링 수정, 디자인 포럼 등 행사 기획·진행, 아카이빙 및 도록 제작</div></div>
+        <div class="cv-entry"><div class="cv-date">2024.09 — 2025.02</div><div class="cv-role"><strong>국민대학교 상상공방 | 관리자</strong>목공 장비 및 CNC, 레이저커팅기 기기 관리, 사용 보조</div></div>
+        <div class="cv-entry"><div class="cv-date">2024.03 — 2025.02</div><div class="cv-role"><strong>국민대학교 공간디자인 학회 | 회장</strong>@ksd_step</div></div>
+        <div class="cv-entry"><div class="cv-date">2023.08</div><div class="cv-role"><strong>국립현대미술관 서울 | 전시 스탭</strong>《전자적 숲; 소진된 인간》 후니다킴 작가 체험 프로그램 진행</div></div>
+        <div class="cv-entry"><div class="cv-date">2023.02 — 2023.05</div><div class="cv-role"><strong>테이블오브컨텐츠 | 인턴</strong>제품(tea) 관련 콘텐츠 SNS 포스트 기획 및 촬영 (@tableofcontents.co.kr)</div></div>
+
+        <h3>Exhibition</h3>
+        <div class="cv-entry"><div class="cv-date">2024.11.25 — 27</div><div class="cv-role"><strong>틈새를 땋다 | 기획, 참여 작가</strong>국민대학교 조형갤러리 · 제주 선흘마을 ‘뮤지엄 선흘’ 프로젝트 결과물 전시 (팀, 2인)</div></div>
+        <div class="cv-entry"><div class="cv-date">2024.09.12 — 15</div><div class="cv-role"><strong>Furniture to sit on | 단체전</strong>성수 뎁센드2 갤러리 · ‘동사를 위한 자세, 자세를 위한 가구’ (팀, 2인)</div></div>
+        <div class="cv-entry"><div class="cv-date">2021.09.25 — 27</div><div class="cv-role"><strong>도시식물 없이 살아도 괜찮을까?</strong>성북 불나방 · 재개발 예정 지역 도시 식물 기록 및 재식재 프로젝트 (팀, 3인)</div></div>
+      </div>
+    `;
+    right.innerHTML = `
+      <div class="spec-table">
+        ${specRow("Name", "신혜원 (Hyewon Shin)")}
+        ${specRow("Education", "국민대학교 공간디자인학과<br />2021.03 — 2027.02 (졸업예정)")}
+        ${specRow("Fields", "Spatial Branding, Spatial Design,<br />BX Design, Curatorial Design")}
+        ${specRow("Main Tools", "SketchUp, Illustrator, Enscape, Figma")}
+        ${specRow("Sub Tools", "AutoCAD, Blender, 3ds MAX,<br />Photoshop, InDesign, Notion")}
+        ${specRow("Location", "서울특별시 성북구 · Seoul, KR")}
+        ${specRow("Email", '<a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>')}
+      </div>
+      <p class="detail-summary">고유성은 결과물의 스타일, 즉 껍데기가 아니라 대상을 바라보는 관점, 알맹이에서 뻗어 나오는 것이라고 생각합니다. 무엇이 어떤 맥락에서 만들어지는지를 고민하며 고유한 알맹이를 가진 사람으로 일하고 싶습니다.</p>
+    `;
+  } else {
+    center.innerHTML = `
+      <div class="detail-sticky-title">
+        <span>Statement — Axis</span>
+        <span class="slide-counter">Essay</span>
+      </div>
+      <div class="doc-media">
+        <img src="assets/spin.jpg" alt="Figure skating spin marks on ice" />
+      </div>
+      <div class="doc-sheet">
+        <h2>흐르지 않고 남는 축</h2>
+        <p>취미로 피겨스케이팅을 꽤 오래 했습니다. 피겨의 스핀과 디자인은 참 닮아 있습니다. 스핀은 발끝부터 머리끝까지 하나의 축을 세워 미끄러운 얼음판 위를 회전하는 기술입니다.</p>
+        <p>처음에 축을 잘 세워 돈 스핀은 점점 가속이 붙고 얼음 위에 아름다운 원 자국을 남기지만, 축이 무너지면 느슨한 용수철 모양으로 흘러 점점 풀리는 회전을 하게 됩니다. 맨 처음 자신의 회전축을 찾아 돌기란 무척 어렵습니다. 심지어 좋은 스핀을 하다가도 코어를 제대로 잡지 않으면 금방 흐르는 스핀이 되어 버립니다.</p>
+        <p>디자인도 마찬가지라고 생각합니다. 모두 멋진 이미지를 만들어내지만 자세히 보면 흘러가는 것들이 많은 시대입니다. 그러나 축 없이 흐르는 것은 오래 남을 수 없습니다. 저는 그 축을 잘 읽고, 뾰족하게 다듬는 사람이고 싶습니다.</p>
+      </div>
+    `;
+    right.innerHTML = `
+      <div class="spec-table">
+        ${specRow("Title", "Axis of Design")}
+        ${specRow("Year", "2026")}
+        ${specRow("Keywords", "Context, Narrative, Core, Structure")}
+        ${specRow("Contact", '<a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>')}
+      </div>
+    `;
+  }
+
+  detailOverlay.classList.add("open");
+  detailOverlay.setAttribute("aria-hidden", "false");
+  detailOverlay.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  history.replaceState(null, "", currentSubTab === "bx" ? `#${it.id}/bx` : `#${it.id}`);
+}
+
+function closeDetail() {
+  detailOverlay.classList.remove("open");
+  detailOverlay.setAttribute("aria-hidden", "true");
+  currentDetailId = null;
+  if (!menuDrawer.classList.contains("open")) document.body.style.overflow = "";
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
+function stepDetail(dir) {
+  if (!currentDetailId) return;
+  const idx = ITEMS.findIndex((x) => x.id === currentDetailId);
+  const next = ITEMS[(idx + dir + ITEMS.length) % ITEMS.length];
+  openDetail(next.id);
+}
+
+function openLightbox(slides, idx) {
+  lbSlides = slides;
+  lbIndex = idx;
+  updateLightbox();
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+function updateLightbox() {
+  $("#lbImg").src = lbSlides[lbIndex];
+  $("#lbCounter").textContent = `${lbIndex + 1} / ${lbSlides.length}`;
+}
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+}
+
+/* Events */
+$("#menuBtn").addEventListener("click", openMenu);
+$("#closeMenuBtn").addEventListener("click", closeMenu);
+$("#homeBtn").addEventListener("click", () => { activeFilter = null; closeMenu(); closeDetail(); renderMain(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+$("#yearBtn").addEventListener("click", () => { activeFilter = null; closeMenu(); closeDetail(); renderMain(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+$("#aboutShortcut").addEventListener("click", () => openDetail("010"));
+$("#clearFilterBtn").addEventListener("click", () => { activeFilter = null; renderMain(); });
+$("#gridModeBtn").addEventListener("click", () => { currentView = "grid"; renderMain(); });
+$("#listModeBtn").addEventListener("click", () => { currentView = "list"; renderMain(); });
+$("#detailEsc").addEventListener("click", closeDetail);
+$("#prevProjBtn").addEventListener("click", () => stepDetail(-1));
+$("#nextProjBtn").addEventListener("click", () => stepDetail(1));
+$("#lbClose").addEventListener("click", closeLightbox);
+$("#lbPrev").addEventListener("click", () => { lbIndex = (lbIndex - 1 + lbSlides.length) % lbSlides.length; updateLightbox(); });
+$("#lbNext").addEventListener("click", () => { lbIndex = (lbIndex + 1) % lbSlides.length; updateLightbox(); });
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+menuDrawer.querySelectorAll("[data-action='home']").forEach((b) => {
+  b.addEventListener("click", () => { activeFilter = null; closeMenu(); closeDetail(); renderMain(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+});
+menuDrawer.querySelectorAll("[data-open]").forEach((b) => {
+  b.addEventListener("click", () => { closeMenu(); openDetail(b.dataset.open); });
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (lightbox.classList.contains("open")) closeLightbox();
+    else if (menuDrawer.classList.contains("open")) closeMenu();
+    else if (detailOverlay.classList.contains("open")) closeDetail();
+  } else if (lightbox.classList.contains("open")) {
+    if (e.key === "ArrowLeft") { lbIndex = (lbIndex - 1 + lbSlides.length) % lbSlides.length; updateLightbox(); }
+    if (e.key === "ArrowRight") { lbIndex = (lbIndex + 1) % lbSlides.length; updateLightbox(); }
+  } else if (detailOverlay.classList.contains("open")) {
+    if (e.key === "ArrowLeft") stepDetail(-1);
+    if (e.key === "ArrowRight") stepDetail(1);
+  }
+});
+
+renderMain();
+// Deep link support (#001 ~ #009, #001/bx)
+const initParts = location.hash.replace("#", "").split("/");
+if (ITEMS.some((x) => x.id === initParts[0])) {
+  openDetail(initParts[0], initParts[1] === "bx" ? "bx" : "overview");
+}
+</script>
+</body>
+</html>
