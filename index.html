@@ -2283,7 +2283,7 @@ function setPage(page) {
   window.scrollTo({ top: 0, behavior: "auto" });
   if (page === "gallery") {
     history.replaceState(null, "", location.pathname + location.search);
-    requestAnimationFrame(() => requestAnimationFrame(() => centerMobileRibbon(true)));
+    scheduleMobileCenter(true);
   } else {
     history.replaceState(null, "", `#${page}`);
   }
@@ -2339,7 +2339,7 @@ function buildRibbonGallery() {
   });
 }
 
-/* Center mobile horizontal ribbon on col 9 (POSTURE) so neighbors peek on both left & right */
+/* Center mobile horizontal ribbon on col 9 (POSTURE) — hardened for iOS Safari & bfcache */
 let mobileRibbonUserScrolled = false;
 function centerMobileRibbon(force = false) {
   if (!window.matchMedia("(max-width: 720px)").matches) return;
@@ -2350,13 +2350,29 @@ function centerMobileRibbon(force = false) {
   const target = Math.max(0, Math.round(hero.offsetLeft + hero.offsetWidth / 2 - stage.clientWidth / 2));
   const prevSnap = stage.style.scrollSnapType;
   stage.style.scrollSnapType = "none";
+  try {
+    stage.scrollTo({ left: target, behavior: "instant" });
+  } catch (_) {
+    stage.scrollLeft = target;
+  }
   stage.scrollLeft = target;
-  requestAnimationFrame(() => { stage.style.scrollSnapType = prevSnap; });
+  requestAnimationFrame(() => {
+    stage.scrollLeft = target;
+    requestAnimationFrame(() => { stage.style.scrollSnapType = prevSnap; });
+  });
+}
+function scheduleMobileCenter(force = false) {
+  requestAnimationFrame(() => requestAnimationFrame(() => centerMobileRibbon(force)));
+  setTimeout(() => centerMobileRibbon(force), 80);
+  setTimeout(() => centerMobileRibbon(force), 260);
 }
 (function bindMobileRibbonScrollFlag() {
   const stage = document.querySelector(".ribbon-stage");
   if (!stage) return;
-  stage.addEventListener("touchmove", () => { mobileRibbonUserScrolled = true; }, { passive: true });
+  let bootReady = false;
+  setTimeout(() => { bootReady = true; }, 350);
+  stage.addEventListener("touchmove", () => { if (bootReady) mobileRibbonUserScrolled = true; }, { passive: true });
+  stage.addEventListener("pointerdown", () => { if (bootReady) mobileRibbonUserScrolled = true; }, { passive: true });
 })();
 
 /* Capabilities -> Exact Mapped Projects on Info Landing */
@@ -2480,8 +2496,9 @@ buildRibbonGallery();
 buildInfoCapabilities();
 syncInfoGhost();
 renderMain();
-requestAnimationFrame(() => requestAnimationFrame(() => centerMobileRibbon(false)));
-window.addEventListener("load", () => centerMobileRibbon(false));
+scheduleMobileCenter(false);
+window.addEventListener("load", () => scheduleMobileCenter(false));
+window.addEventListener("pageshow", () => { mobileRibbonUserScrolled = false; scheduleMobileCenter(true); });
 // Deep link support (#info, #projects, #index, #001 ~ #011, #001/bx)
 const initParts = location.hash.replace("#", "").split("/");
 if (initParts[0] === "info" || initParts[0] === "projects" || initParts[0] === "index") {
