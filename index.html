@@ -1022,19 +1022,19 @@
     justify-content: center;
     padding: calc(max(14px, env(safe-area-inset-top)) + 56px) clamp(14px, 1.6vw, 24px) max(42px, env(safe-area-inset-bottom));
     opacity: 0;
-    color: #24211c;
+    color: #1c1d1f;
     transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: hidden;
-    background: #faf9f5;
+    background: #fcfcfc;
   }
   .gallery-landing.ghost-on .info-ghost {
     opacity: 0.42;
   }
   .info-ghost .info-grid {
-    filter: blur(0.65px) contrast(0.94);
+    filter: blur(0.65px) contrast(0.95);
     transform: scale(1.002);
   }
-  /* Translucent tactile drafting vellum veil + subtle SVG paper fiber grain */
+  /* Translucent crisp white drafting vellum veil + subtle SVG paper fiber grain */
   .tracing-veil {
     position: fixed;
     inset: 0;
@@ -1044,14 +1044,14 @@
     transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     background-image:
       radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%),
-        rgba(246, 243, 236, 0.14) 0%,
-        rgba(246, 243, 236, 0.46) 55%,
-        rgba(242, 238, 229, 0.72) 100%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+        rgba(252, 252, 252, 0.12) 0%,
+        rgba(250, 250, 250, 0.44) 55%,
+        rgba(247, 247, 248, 0.72) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
     background-repeat: no-repeat, repeat;
     background-size: 100% 100%, 220px 220px;
-    backdrop-filter: blur(0.8px) sepia(0.06);
-    -webkit-backdrop-filter: blur(0.8px) sepia(0.06);
+    backdrop-filter: blur(0.8px);
+    -webkit-backdrop-filter: blur(0.8px);
   }
   .gallery-landing.ghost-on .tracing-veil {
     opacity: 1;
@@ -1067,7 +1067,7 @@
     justify-content: center;
     padding: calc(max(14px, env(safe-area-inset-top)) + 56px) clamp(14px, 1.6vw, 24px) max(42px, env(safe-area-inset-bottom));
     opacity: 0;
-    color: #1c1915;
+    color: #161719;
     transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: hidden;
     -webkit-mask-image: radial-gradient(circle 210px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
@@ -1078,7 +1078,7 @@
   }
   .gallery-landing.ghost-on .info-bottom .b-left,
   .gallery-landing.ghost-on .info-bottom .b-clock {
-    color: #3f3b35;
+    color: #333538;
   }
   .info-ghost::after {
     content: none;
@@ -1156,17 +1156,36 @@
     opacity: 0.72;
   }
   @media (max-width: 720px) {
+    .gallery-landing {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .gallery-landing .info-bottom {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    .ribbon-stage {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
+      padding: 24px 20px;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+    .ribbon-stage::-webkit-scrollbar { display: none; }
     .ribbon-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: clamp(68px, 23vw, 112px);
-      gap: 6px;
+      flex: 0 0 auto;
+      width: max(2200px, 560vw);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: clamp(148px, 38vw, 196px);
+      gap: 8px;
+      align-items: end;
     }
     .ribbon-item {
-      grid-column: auto !important;
-      grid-row: auto !important;
-      height: 100% !important;
+      scroll-snap-align: center;
     }
-    .ribbon-item.m-skip { display: none; }
   }
   /* ───────── Isaac Powell Inspired Full-Viewport Landing / Radio Nav ───────── */
   .topbar.radio-topbar {
