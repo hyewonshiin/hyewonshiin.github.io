@@ -844,6 +844,7 @@
 
   /* ───────── Cable Studio Inspired Floating Ribbon Gallery (100dvh) ───────── */
   .gallery-landing {
+    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
@@ -854,14 +855,57 @@
     padding: calc(max(14px, env(safe-area-inset-top)) + 48px) clamp(12px, 1.4vw, 22px) max(16px, env(safe-area-inset-bottom));
     cursor: pointer;
     user-select: none;
+    overflow: hidden;
+  }
+  .info-ghost {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(max(14px, env(safe-area-inset-top)) + 56px) clamp(14px, 1.6vw, 24px) max(42px, env(safe-area-inset-bottom));
+    opacity: 0;
+    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+  .gallery-landing.ghost-on .info-ghost {
+    opacity: 0.24;
+  }
+  .info-ghost::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(0.4px);
+    -webkit-backdrop-filter: blur(0.4px);
+    pointer-events: none;
   }
   .ribbon-stage {
+    position: relative;
+    z-index: 3;
     margin: auto 0;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: clamp(16px, 4vh, 48px) 0;
+  }
+  .gallery-landing .info-bottom {
+    position: relative;
+    z-index: 4;
+  }
+  .back-arrow-btn {
+    font-size: 19px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 36px;
+    min-height: 36px;
   }
   .ribbon-grid {
     width: 100%;
@@ -1153,15 +1197,15 @@
   </header>
 
   <!-- First Screen: Cable Studio Inspired Floating Ribbon Gallery -->
-  <main id="galleryLanding" class="gallery-landing" aria-label="Portfolio image gallery — click blank space for Info">
+  <main id="galleryLanding" class="gallery-landing" aria-label="Portfolio image gallery">
+    <div id="infoGhost" class="info-ghost" aria-hidden="true"></div>
     <div class="ribbon-stage">
       <div class="ribbon-grid" id="ribbonGrid"></div>
     </div>
     <footer class="info-bottom">
-      <div class="b-left" id="galleryCaption">Context to Framework. · Seoul, KR</div>
-      <div class="b-clock" id="seoulClockGallery">--:--:-- KST</div>
+      <div class="b-left" id="galleryCaption">Seoul, KR</div>
+      <div class="b-clock">Context to Framework.</div>
       <div class="b-right">
-        <span style="color:#8a8a8a;font-size:11.5px;">Click blank space for Info</span>
         <a href="mailto:hyewonshiin@gmail.com">Email</a>
       </div>
     </footer>
@@ -1215,8 +1259,8 @@
     </div>
 
     <footer class="info-bottom">
-      <div class="b-left">Context to Framework. · Seoul, KR</div>
-      <div class="b-clock" id="seoulClock">--:--:-- KST</div>
+      <div class="b-left">Seoul, KR</div>
+      <div class="b-clock">Context to Framework.</div>
       <div class="b-right">
         <button id="infoStatementBtn" type="button">Statement</button>
         <button id="infoCvBtn" type="button">CV</button>
@@ -1261,7 +1305,7 @@
   <!-- Full-Screen Dark Index Menu Drawer -->
   <aside id="menuDrawer" class="menu-drawer" aria-hidden="true" role="dialog" aria-label="Archive Menu">
     <div class="drawer-top">
-      <button id="closeMenuBtn" type="button">Esc</button>
+      <button id="closeMenuBtn" class="back-arrow-btn" type="button" aria-label="뒤로가기">←</button>
       <div class="drawer-primary">
         <button type="button" class="comma" data-action="home">Hyewon Shin</button>
         <button type="button" class="comma" data-action="home">Archive</button>
@@ -1285,7 +1329,7 @@
   <div id="detailOverlay" class="detail-overlay" aria-hidden="true" role="dialog" aria-label="Project detail">
     <div class="detail-layout">
       <div class="detail-left">
-        <button id="detailEsc" class="detail-esc" type="button">Esc</button>
+        <button id="detailEsc" class="detail-esc back-arrow-btn" type="button" aria-label="뒤로가기">←</button>
         <div id="detailNum" class="detail-num">001</div>
         <div class="detail-nav-btns">
           <button id="prevProjBtn" type="button">← Prev</button>
@@ -1301,7 +1345,7 @@
   <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
     <div class="lightbox-bar">
       <span id="lbCounter">1 / 1</span>
-      <button id="lbClose" type="button">Esc</button>
+      <button id="lbClose" class="back-arrow-btn" type="button" aria-label="닫기" style="justify-content:flex-end;">←</button>
     </div>
     <img id="lbImg" alt="" />
     <div class="lightbox-controls">
@@ -1969,7 +2013,7 @@ function buildRibbonGallery() {
   const grid = $("#ribbonGrid");
   const cap = $("#galleryCaption");
   if (!grid) return;
-  const defaultCap = "Context to Framework. · Seoul, KR";
+  const defaultCap = "Seoul, KR";
   grid.innerHTML = "";
   RIBBON_SLOTS.forEach((slot) => {
     const it = ITEMS.find((x) => x.id === slot.id);
@@ -2031,33 +2075,38 @@ function buildInfoCapabilities() {
   host.appendChild(ul);
 }
 
-/* Live Seoul Clock (KST) — updates both Gallery & Info bars */
-function updateSeoulClock() {
-  let text = "KST";
-  try {
-    const t = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Seoul",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    }).format(new Date());
-    text = `${t} KST`;
-  } catch (e) {}
-  const c1 = $("#seoulClock");
-  const c2 = $("#seoulClockGallery");
-  if (c1) c1.textContent = text;
-  if (c2) c2.textContent = text;
+/* Tracing Paper Ghost Info Preview underneath Gallery */
+function syncInfoGhost() {
+  const ghost = $("#infoGhost");
+  const srcGrid = $("#infoLanding .info-grid");
+  if (!ghost || !srcGrid) return;
+  const clone = srcGrid.cloneNode(true);
+  // Strip IDs & interactive semantics on ghost copy
+  clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  clone.querySelectorAll("button").forEach((b) => { b.tabIndex = -1; });
+  ghost.innerHTML = "";
+  ghost.appendChild(clone);
 }
-updateSeoulClock();
-setInterval(updateSeoulClock, 1000);
 
 /* Events */
 $("#menuBtn").addEventListener("click", openMenu);
 $("#closeMenuBtn").addEventListener("click", closeMenu);
 $("#homeBtn").addEventListener("click", () => { activeFilter = null; setPage("gallery"); });
-$("#galleryLanding").addEventListener("click", (e) => {
+const galleryEl = $("#galleryLanding");
+galleryEl.addEventListener("pointermove", (e) => {
+  if (!document.body.classList.contains("mode-gallery")) return;
+  if (e.target.closest(".ribbon-item, .topbar, a, button")) {
+    galleryEl.classList.remove("ghost-on");
+  } else {
+    galleryEl.classList.add("ghost-on");
+  }
+});
+galleryEl.addEventListener("pointerleave", () => {
+  galleryEl.classList.remove("ghost-on");
+});
+galleryEl.addEventListener("click", (e) => {
   if (e.target.closest("a, button")) return;
+  galleryEl.classList.remove("ghost-on");
   setPage("info");
 });
 $("#navInfoBtn").addEventListener("click", () => setPage("info"));
@@ -2100,6 +2149,7 @@ document.addEventListener("keydown", (e) => {
 
 buildRibbonGallery();
 buildInfoCapabilities();
+syncInfoGhost();
 renderMain();
 // Deep link support (#info, #projects, #index, #001 ~ #011, #001/bx)
 const initParts = location.hash.replace("#", "").split("/");
