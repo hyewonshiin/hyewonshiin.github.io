@@ -418,6 +418,161 @@
     -webkit-overflow-scrolling: touch;
   }
   .detail-overlay.open { display: block; }
+  /* ───────── PDF-Faithful Full-Screen White CV (matches [BX]신혜원2026 p.3) ───────── */
+  .detail-overlay.is-cv {
+    background: #ffffff;
+  }
+  .detail-overlay.is-cv .detail-layout {
+    display: none;
+  }
+  .cv-pdf-shell {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    padding: max(20px, env(safe-area-inset-top)) clamp(22px, 3vw, 44px) max(32px, env(safe-area-inset-bottom));
+    flex-direction: column;
+    background: #ffffff;
+    color: #111111;
+  }
+  .detail-overlay.is-cv .cv-pdf-shell {
+    display: flex;
+  }
+  .cv-pdf-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(28px, 4.5vh, 52px);
+  }
+  .cv-pdf-title {
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .cv-pdf-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr) minmax(200px, 0.72fr);
+    gap: clamp(28px, 3.6vw, 56px);
+    align-items: stretch;
+  }
+  .cv-pdf-block {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .cv-pdf-block + .cv-pdf-block {
+    margin-top: clamp(32px, 4.5vh, 52px);
+  }
+  .cv-pdf-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111111;
+    line-height: 1.45;
+  }
+  .cv-pdf-entry + .cv-pdf-entry {
+    margin-top: 22px;
+  }
+  .cv-pdf-entry strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111111;
+    line-height: 1.45;
+  }
+  .cv-pdf-meta {
+    display: block;
+    font-size: 12px;
+    color: #8a8a8a;
+    margin: 2px 0 4px;
+    line-height: 1.45;
+  }
+  .cv-pdf-desc {
+    font-size: 12.5px;
+    color: #111111;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .cv-pdf-ig {
+    display: block;
+    font-size: 12px;
+    color: #8a8a8a;
+    margin-top: 3px;
+  }
+  .cv-pdf-skills p {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #111111;
+  }
+  .cv-pdf-skills p.sub {
+    color: #8a8a8a;
+    margin-top: 2px;
+  }
+  .cv-pdf-letter p {
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: #111111;
+    word-break: keep-all;
+  }
+  .cv-pdf-letter p + p {
+    margin-top: 14px;
+  }
+  .cv-pdf-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .cv-pdf-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    background: transparent;
+  }
+  .cv-pdf-profile {
+    margin-top: 16px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #111111;
+  }
+  .cv-pdf-profile .name {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .cv-pdf-profile .edu {
+    margin-top: 14px;
+    color: #222222;
+  }
+  .cv-pdf-contact {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #111111;
+    padding-top: 20px;
+  }
+  .cv-pdf-contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 900px) {
+    .cv-pdf-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .cv-pdf-side {
+      order: -1;
+    }
+    .cv-pdf-photo {
+      max-width: 240px;
+    }
+    .cv-pdf-block {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
   .detail-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr) minmax(0, 1fr);
@@ -1327,6 +1482,7 @@
 
   <!-- 3-Column Klikkenthéke Detail Overlay -->
   <div id="detailOverlay" class="detail-overlay" aria-hidden="true" role="dialog" aria-label="Project detail">
+    <div id="cvPdfShell" class="cv-pdf-shell" aria-label="Curriculum Vitae"></div>
     <div class="detail-layout">
       <div class="detail-left">
         <button id="detailEsc" class="detail-esc back-arrow-btn" type="button" aria-label="뒤로가기">←</button>
@@ -1603,8 +1759,12 @@ function matchesFilter(item, f) {
   return Array.isArray(item[f.key]) && item[f.key].includes(f.value);
 }
 
+function publicItems() {
+  return ITEMS.filter((it) => it.kind !== "cv");
+}
+
 function getFiltered() {
-  const arr = ITEMS.filter((it) => matchesFilter(it, activeFilter));
+  const arr = publicItems().filter((it) => matchesFilter(it, activeFilter));
   if (activeFilter && activeFilter.key === "ids") {
     arr.sort((a, b) => activeFilter.ids.indexOf(a.id) - activeFilter.ids.indexOf(b.id));
   }
@@ -1614,8 +1774,9 @@ function getFiltered() {
 function pad2(n) { return String(n).padStart(2, "0"); }
 
 function renderMain() {
+  const allVis = publicItems();
   const list = getFiltered();
-  countTotalEl.textContent = pad2(ITEMS.length);
+  countTotalEl.textContent = pad2(allVis.length);
   countShownEl.textContent = pad2(list.length);
 
   if (activeFilter) {
@@ -1721,7 +1882,7 @@ function renderTaxonomy(container, defs) {
 function renderDrawer() {
   renderTaxonomy($("#taxColA"), TAX_A);
   renderTaxonomy($("#taxColB"), TAX_B);
-  $("#drawerProjectList").innerHTML = ITEMS.map((it) =>
+  $("#drawerProjectList").innerHTML = publicItems().map((it) =>
     `<button type="button" class="drawer-proj-btn" data-open="${it.id}">
        <span><span>${it.id}</span>${it.title}</span>
        <span style="color:#888">${it.year}</span>
@@ -1759,6 +1920,7 @@ function openDetail(id, subTab = "overview") {
 
   const center = $("#detailCenter");
   const right = $("#detailRight");
+  detailOverlay.classList.toggle("is-cv", it.kind === "cv");
 
   if (it.kind === "project") {
     const hasBB = Boolean(it.brandbook);
@@ -1869,44 +2031,108 @@ function openDetail(id, subTab = "overview") {
       bbBtn.addEventListener("click", () => openDetail(it.id, currentSubTab === "bx" ? "overview" : "bx"));
     }
   } else if (it.kind === "cv") {
-    center.innerHTML = `
-      <div class="detail-sticky-title">
-        <span>신혜원 · Hyewon Shin</span>
-        <span class="slide-counter">CV 2026</span>
-      </div>
-      <div class="portrait-frame">
-        <img src="assets/portrait.jpg" alt="Hyewon Shin portrait" />
-      </div>
-      <div class="doc-sheet">
-        <h2>Context → Framework</h2>
-        <p>결과물의 형태가 만들어지기까지의 맥락과 이야기에 관심이 많습니다. 하나의 질문에서 출발해 대상을 바라보는 관점을 만들고, 그 안의 맥락을 조사하며, 이를 하나의 내러티브로 정리하고 적합한 매체를 찾아 전달합니다.</p>
-        <p>6년 동안 디자인, 마케팅, 미술관, 작가 스튜디오, 인테리어 현장기사 등 다양한 현장을 들여다보며 ‘창작자로서 고유성 가지기’, ‘흐름과 맥락 읽기’, ‘기획의도 잘 전달하기’, ‘목표의식 뾰족하게 만들기’ 네 가지 기준을 쌓았습니다.</p>
+    const cvShell = $("#cvPdfShell");
+    if (cvShell) {
+      cvShell.innerHTML = `
+        <div class="cv-pdf-head">
+          <button type="button" class="back-arrow-btn" id="cvBackBtn" aria-label="뒤로가기">←</button>
+          <div class="cv-pdf-title">CV</div>
+        </div>
+        <div class="cv-pdf-grid">
+          <div class="cv-pdf-col">
+            <div class="cv-pdf-block">
+              <div class="cv-pdf-label">Experience</div>
+              <div>
+                <div class="cv-pdf-entry">
+                  <strong>Design studio PPM | 인턴</strong>
+                  <span class="cv-pdf-meta">2025.07 - 2025.12 (6개월)</span>
+                  <p class="cv-pdf-desc">현장 기사, 자재 발주, 디자인 및 제작, 도면/모델링 수정</p>
+                </div>
+                <div class="cv-pdf-entry">
+                  <strong>국민대학교 상상공방 | 관리자</strong>
+                  <span class="cv-pdf-meta">2024.09 - 2025.02 (6개월)</span>
+                  <p class="cv-pdf-desc">목공 장비 및 CNC, 레이저커팅기 기기 관리, 사용 보조</p>
+                </div>
+                <div class="cv-pdf-entry">
+                  <strong>국민대학교 공간디자인 학회 | 회장</strong>
+                  <span class="cv-pdf-meta">2024.03 - 2025.02 (12개월)</span>
+                  <p class="cv-pdf-desc">디자인 포럼 등 행사 기획/진행, 아카이빙 및 도록 제작</p>
+                  <span class="cv-pdf-ig">Ig @ksd_step</span>
+                </div>
+                <div class="cv-pdf-entry">
+                  <strong>국립현대미술관 서울 | 전시 스탭</strong>
+                  <span class="cv-pdf-meta">2023.08 (1개월)</span>
+                  <p class="cv-pdf-desc">«전자적 숲; 소진된 인간» 후니다킴 작가의 &lt;뉴타입 몸을 위한 명상 기구&gt; 체험 프로그램 진행</p>
+                </div>
+                <div class="cv-pdf-entry">
+                  <strong>테이블오브컨텐츠 | 인턴</strong>
+                  <span class="cv-pdf-meta">2023.02 - 2023.05 (4개월)</span>
+                  <p class="cv-pdf-desc">제품 (tea) 관련 컨텐츠 SNS 포스트 (기획 및 촬영)</p>
+                  <span class="cv-pdf-ig">Ig @tableofcontents.co.kr</span>
+                </div>
+              </div>
+            </div>
 
-        <h3>Experience</h3>
-        <div class="cv-entry"><div class="cv-date">2025.07 — 2025.12</div><div class="cv-role"><strong>Design studio PPM | 인턴</strong>현장 기사, 자재 발주, 디자인 및 제작, 도면/모델링 수정, 디자인 포럼 등 행사 기획·진행, 아카이빙 및 도록 제작</div></div>
-        <div class="cv-entry"><div class="cv-date">2024.09 — 2025.02</div><div class="cv-role"><strong>국민대학교 상상공방 | 관리자</strong>목공 장비 및 CNC, 레이저커팅기 기기 관리, 사용 보조</div></div>
-        <div class="cv-entry"><div class="cv-date">2024.03 — 2025.02</div><div class="cv-role"><strong>국민대학교 공간디자인 학회 | 회장</strong>@ksd_step</div></div>
-        <div class="cv-entry"><div class="cv-date">2023.08</div><div class="cv-role"><strong>국립현대미술관 서울 | 전시 스탭</strong>《전자적 숲; 소진된 인간》 후니다킴 작가 체험 프로그램 진행</div></div>
-        <div class="cv-entry"><div class="cv-date">2023.02 — 2023.05</div><div class="cv-role"><strong>테이블오브컨텐츠 | 인턴</strong>제품(tea) 관련 콘텐츠 SNS 포스트 기획 및 촬영 (@tableofcontents.co.kr)</div></div>
+            <div class="cv-pdf-block">
+              <div class="cv-pdf-label">Exhibition</div>
+              <div>
+                <div class="cv-pdf-entry">
+                  <strong>틈새를 땋다 | 기획, 참여 작가</strong>
+                  <span class="cv-pdf-meta">2024.11.25 - 2024.11.27, 국민대학교 조형갤러리</span>
+                  <p class="cv-pdf-desc">‘그림 그리는 할망’ 제주 선흘마을의 ‘뮤지엄 선흘’ 프로젝트 결과물 전시 (팀, 2인)</p>
+                </div>
+                <div class="cv-pdf-entry">
+                  <strong>Furniture to sit on | 단체전</strong>
+                  <span class="cv-pdf-meta">2024.09.12 - 2024.09.15, 성수 뎁센드2 갤러리</span>
+                  <p class="cv-pdf-desc">‘동사를 위한 자세, 자세를 위한 가구’를 주제로 하는 가구 기획전 (팀, 2인)</p>
+                </div>
+                <div class="cv-pdf-entry">
+                  <strong>도시식물 없이 살아도 괜찮을까?</strong>
+                  <span class="cv-pdf-meta">2021.09.25 - 2021.09.27, 성북 불나방</span>
+                  <p class="cv-pdf-desc">성북 청년 지원사업으로 2달간 재개발 예정 지역의 도시 식물을 기록하고 재식재하는 프로젝트 결과물 전시 (팀, 3인)</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <h3>Exhibition</h3>
-        <div class="cv-entry"><div class="cv-date">2024.11.25 — 27</div><div class="cv-role"><strong>틈새를 땋다 | 기획, 참여 작가</strong>국민대학교 조형갤러리 · 제주 선흘마을 ‘뮤지엄 선흘’ 프로젝트 결과물 전시 (팀, 2인)</div></div>
-        <div class="cv-entry"><div class="cv-date">2024.09.12 — 15</div><div class="cv-role"><strong>Furniture to sit on | 단체전</strong>성수 뎁센드2 갤러리 · ‘동사를 위한 자세, 자세를 위한 가구’ (팀, 2인)</div></div>
-        <div class="cv-entry"><div class="cv-date">2021.09.25 — 27</div><div class="cv-role"><strong>도시식물 없이 살아도 괜찮을까?</strong>성북 불나방 · 재개발 예정 지역 도시 식물 기록 및 재식재 프로젝트 (팀, 3인)</div></div>
-      </div>
-    `;
-    right.innerHTML = `
-      <div class="spec-table">
-        ${specRow("Name", "신혜원 (Hyewon Shin)")}
-        ${specRow("Education", "국민대학교 공간디자인학과<br />2021.03 — 2027.02 (졸업예정)")}
-        ${specRow("Fields", "Spatial Branding, Spatial Design,<br />BX Design, Curatorial Design")}
-        ${specRow("Main Tools", "SketchUp, Illustrator, Enscape, Figma")}
-        ${specRow("Sub Tools", "AutoCAD, Blender, 3ds MAX,<br />Photoshop, InDesign, Notion")}
-        ${specRow("Location", "서울특별시 성북구 · Seoul, KR")}
-        ${specRow("Email", '<a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>')}
-      </div>
-      <p class="detail-summary">고유성은 결과물의 스타일, 즉 껍데기가 아니라 대상을 바라보는 관점, 알맹이에서 뻗어 나오는 것이라고 생각합니다. 무엇이 어떤 맥락에서 만들어지는지를 고민하며 고유한 알맹이를 가진 사람으로 일하고 싶습니다.</p>
-    `;
+          <div class="cv-pdf-col">
+            <div class="cv-pdf-block">
+              <div class="cv-pdf-label">Skills</div>
+              <div class="cv-pdf-skills">
+                <p>(Main) Sketchup, Adobe Illustrator, Enscape, Figma</p>
+                <p class="sub">(Sub) AutoCAD, Blender, 3ds MAX, Photoshop, Indesign</p>
+              </div>
+            </div>
+
+            <div class="cv-pdf-block">
+              <div class="cv-pdf-label">C.L</div>
+              <div class="cv-pdf-letter">
+                <p>안녕하세요,<br />6년 동안 무엇을 하는 사람이 될지 치열하게 고민한 신혜원입니다.</p>
+                <p>진로를 고민하는 동안 디자인, 마케팅, 미술관, 작가 스튜디오, 인테리어 현장기사 등 다양한 업계의 생태계를 들여다보며 업계에서 호흡하는 방법을 배웠습니다.</p>
+                <p>그 결과 ‘창작자로서 고유성 가지기’, ‘흐름과 맥락 읽기’, ‘기획의도 잘 전달하기’, ‘목표의식 뾰족하게 만들기’ 이 네 가지 아젠다가 제 노트에 남았습니다. 사람과 공간, 사물의 이야기를 발견하고, 그 안의 맥락을 읽어 새로운 방식으로 전달하는 일을 하고 싶다는 생각이 들고나서야 졸업 전시를 올렸습니다.</p>
+                <p>고유성은 결과물의 스타일, 즉 껍데기가 아니라 대상을 바라보는 관점, 알맹이에서 뻗어나오는 것이라고 생각합니다. 무엇이 어떤 맥락에서 만들어지는지를 고민하며 고유한 알맹이를 가진 사람이 되고 싶습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-pdf-side">
+            <div>
+              <img class="cv-pdf-photo" src="assets/portrait.jpg" alt="신혜원 Hyewon Shin" />
+              <div class="cv-pdf-profile">
+                <div class="name">신혜원 Hyewon Shin</div>
+                <div>서울특별시 성북구 Seoul, KR</div>
+                <div class="edu">국민대학교 공간디자인학과<br />2021. 03 ~ (2027. 02 졸업)</div>
+              </div>
+            </div>
+            <div class="cv-pdf-contact">
+              <a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      `;
+      const backBtn = $("#cvBackBtn");
+      if (backBtn) backBtn.addEventListener("click", closeDetail);
+    }
   } else {
     center.innerHTML = `
       <div class="detail-sticky-title">
@@ -1950,8 +2176,10 @@ function closeDetail() {
 
 function stepDetail(dir) {
   if (!currentDetailId) return;
-  const idx = ITEMS.findIndex((x) => x.id === currentDetailId);
-  const next = ITEMS[(idx + dir + ITEMS.length) % ITEMS.length];
+  const list = publicItems();
+  const idx = list.findIndex((x) => x.id === currentDetailId);
+  if (idx < 0) return;
+  const next = list[(idx + dir + list.length) % list.length];
   openDetail(next.id);
 }
 
