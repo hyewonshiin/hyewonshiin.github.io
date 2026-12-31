@@ -824,32 +824,316 @@
     .site-footer { grid-template-columns: 1fr; gap: 4px; }
     .cv-entry { grid-template-columns: 1fr; gap: 2px; }
   }
+
+  /* ───────── Isaac Powell Inspired Full-Viewport Landing / Radio Nav ───────── */
+  body.mode-info .work-shell { display: none; }
+  body:not(.mode-info) .info-landing { display: none; }
+  body.mode-info .topbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .topbar.radio-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: max(14px, env(safe-area-inset-top)) clamp(16px, 2.2vw, 28px) 14px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .topbar.radio-topbar .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+  }
+  .topbar.radio-topbar .brand-btn {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    min-height: 28px;
+    letter-spacing: -0.01em;
+  }
+  .topbar.radio-topbar .menu-subtle {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    min-height: 28px;
+    transition: color 0.15s ease;
+  }
+  .topbar.radio-topbar .menu-subtle:hover { color: var(--ink); }
+  body.mode-info .topbar.radio-topbar .menu-subtle { display: none; }
+  .radio-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.4vw, 18px);
+    flex-shrink: 0;
+  }
+  .radio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #4a4a4a;
+    min-height: 28px;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  .radio-btn::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid #666666;
+    background: transparent;
+    display: inline-block;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .radio-btn:hover { color: var(--ink); }
+  .radio-btn.active {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .radio-btn.active::before {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* Full-screen Info Landing (100dvh white Swiss editorial grid) */
+  .info-landing {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    background: #ffffff;
+    color: #111111;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(max(14px, env(safe-area-inset-top)) + 60px) clamp(16px, 2.2vw, 28px) max(16px, env(safe-area-inset-bottom));
+  }
+  .info-grid {
+    width: 100%;
+    margin: auto 0;
+    padding: clamp(12px, 3vh, 40px) 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 3.6vh, 38px);
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .info-label {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #6f6f6f;
+    letter-spacing: -0.005em;
+    line-height: 1.5;
+  }
+  .info-value {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #111111;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    min-width: 0;
+  }
+  .info-value p {
+    max-width: 54ch;
+  }
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .info-list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    width: 100%;
+  }
+  .info-list-row .meta-num {
+    color: #5a5a5a;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .info-link-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    width: 100%;
+    text-align: left;
+    min-height: 22px;
+    color: #111111;
+    transition: opacity 0.15s ease;
+  }
+  .info-link-btn:hover { opacity: 0.5; }
+  .info-bottom {
+    width: 100%;
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #5a5a5a;
+    letter-spacing: -0.005em;
+  }
+  .info-bottom .b-left { justify-self: start; }
+  .info-bottom .b-clock {
+    justify-self: center;
+    font-variant-numeric: tabular-nums;
+    color: #4a4a4a;
+    white-space: nowrap;
+  }
+  .info-bottom .b-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .info-bottom a, .info-bottom button {
+    color: #4a4a4a;
+    font-size: 12px;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.15s ease;
+  }
+  .info-bottom a:hover, .info-bottom button:hover { color: #111111; }
+
+  @media (max-width: 720px) {
+    .info-landing {
+      padding-top: calc(max(14px, env(safe-area-inset-top)) + 52px);
+    }
+    .info-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .info-label { font-size: 11.5px; }
+    .info-value { font-size: 13px; }
+    .info-grid {
+      gap: 24px;
+      margin: 0;
+      padding: 12px 0 28px;
+    }
+    .info-bottom {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .info-bottom .b-left,
+    .info-bottom .b-clock,
+    .info-bottom .b-right {
+      justify-self: start;
+      justify-content: flex-start;
+    }
+  }
 </style>
 </head>
-<body>
+<body class="mode-info">
 
-  <!-- Top Navigation -->
-  <header class="topbar grid-3">
-    <div class="col-left">
-      <button id="menuBtn" type="button" aria-expanded="false">Menu</button>
+  <!-- Shared Top Navigation (Isaac Powell radio dots + Klikkenthéke Menu) -->
+  <header class="topbar radio-topbar">
+    <div class="brand-group">
+      <button id="homeBtn" class="brand-btn" type="button">Hyewon Shin</button>
+      <button id="menuBtn" class="menu-subtle" type="button" aria-expanded="false">Filter / Menu</button>
     </div>
-    <div class="col-mid">
-      <button id="homeBtn" type="button">Hyewon Shin</button>
-    </div>
-    <div class="col-right">
-      <button id="yearBtn" type="button">2026</button>
-      <button id="aboutShortcut" class="subtle-link" type="button">CV / Info</button>
-    </div>
+    <nav class="radio-nav" aria-label="Primary view">
+      <button id="navProjectsBtn" class="radio-btn" type="button" data-page="projects">Projects</button>
+      <button id="navIndexBtn" class="radio-btn" type="button" data-page="index">Index</button>
+      <button id="navInfoBtn" class="radio-btn active" type="button" data-page="info">Info</button>
+    </nav>
   </header>
 
-  <!-- Calm White Breathing Space -->
-  <section class="hero-space">
-    <p class="hero-tagline">
-      Context → Framework
-      <span>Spatial branding · BX design · Curatorial archive · Seoul</span>
-    </p>
-  </section>
+  <!-- Full-Viewport Swiss Editorial Info Landing (Default) -->
+  <main id="infoLanding" class="info-landing" aria-label="Hyewon Shin profile and overview">
+    <div class="info-grid">
+      <div class="info-row">
+        <div class="info-label">Bio</div>
+        <div class="info-value">
+          <p>신혜원 (Hyewon Shin). 결과물의 형태가 만들어지기까지의 맥락과 이야기에 관심이 많습니다. 하나의 질문에서 출발해 대상을 바라보는 관점을 만들고, 그 안의 맥락을 조사하며, 하나의 내러티브로 정리해 적합한 매체로 전달합니다. <button id="infoReadCvBtn" type="button" style="text-decoration:underline;text-underline-offset:3px;color:#555;">Full CV</button></p>
+        </div>
+      </div>
 
+      <div class="info-row">
+        <div class="info-label">Capabilities</div>
+        <div class="info-value">
+          <ul class="info-list">
+            <li>Spatial Design</li>
+            <li>Brand Experience</li>
+            <li>Exhibition Planning</li>
+            <li>Brand Identity</li>
+            <li>Strategy &amp; Research</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Experience</div>
+        <div class="info-value">
+          <ul class="info-list">
+            <li class="info-list-row"><span>Design studio PPM · Intern</span><span class="meta-num">2025</span></li>
+            <li class="info-list-row"><span>Kookmin Univ. Sangsang Lab · Manager</span><span class="meta-num">2024–25</span></li>
+            <li class="info-list-row"><span>Kookmin Spatial Design Society · President</span><span class="meta-num">2024–25</span></li>
+            <li class="info-list-row"><span>MMCA Seoul · Exhibition Staff</span><span class="meta-num">2023</span></li>
+            <li class="info-list-row"><span>Table of Contents · Intern</span><span class="meta-num">2023</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Exhibitions</div>
+        <div class="info-value">
+          <ul class="info-list">
+            <li class="info-list-row"><span>틈새를 땋다 · Kookmin Univ. Gallery</span><span class="meta-num">2024</span></li>
+            <li class="info-list-row"><span>Furniture to sit on · Depsend2 Gallery</span><span class="meta-num">2024</span></li>
+            <li class="info-list-row"><span>도시식물 없이 살아도 괜찮을까?</span><span class="meta-num">2021</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Archive</div>
+        <div class="info-value" id="infoArchiveCounts"></div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Education</div>
+        <div class="info-value">
+          <div class="info-list-row"><span>Kookmin University · Spatial Design</span><span class="meta-num">2021 — 2027.02</span></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="info-bottom">
+      <div class="b-left">Context to Framework. · Seoul, KR</div>
+      <div class="b-clock" id="seoulClock">--:--:-- KST</div>
+      <div class="b-right">
+        <button id="infoStatementBtn" type="button">Statement</button>
+        <button id="infoCvBtn" type="button">CV</button>
+        <a href="mailto:hyewonshiin@gmail.com">Email</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Work Shell (Projects 3x3 Grid & Index List) -->
+  <div class="work-shell">
   <!-- Catalogue Metadata Strip -->
   <div class="meta-bar grid-3">
     <div class="filter-indicator">
@@ -879,6 +1163,7 @@
     <div><a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a></div>
     <div>Kookmin Univ. Spatial Design · Seoul, KR</div>
   </footer>
+  </div>
 
   <!-- Full-Screen Dark Index Menu Drawer -->
   <aside id="menuDrawer" class="menu-drawer" aria-hidden="true" role="dialog" aria-label="Archive Menu">
@@ -1533,15 +1818,93 @@ function closeLightbox() {
   lightbox.setAttribute("aria-hidden", "true");
 }
 
+/* Page Mode Switching (info | projects | index) */
+let currentPage = "info";
+function setPage(page) {
+  currentPage = page;
+  document.body.classList.toggle("mode-info", page === "info");
+  $("#navInfoBtn").classList.toggle("active", page === "info");
+  $("#navProjectsBtn").classList.toggle("active", page === "projects");
+  $("#navIndexBtn").classList.toggle("active", page === "index");
+  if (page === "projects") { currentView = "grid"; renderMain(); }
+  if (page === "index") { currentView = "list"; renderMain(); }
+  closeMenu();
+  closeDetail();
+  window.scrollTo({ top: 0, behavior: "auto" });
+  if (page === "info") history.replaceState(null, "", location.pathname + location.search);
+  else history.replaceState(null, "", `#${page}`);
+}
+
+/* Build clickable Archive category counts on Info landing */
+function buildInfoArchiveCounts() {
+  const host = $("#infoArchiveCounts");
+  if (!host) return;
+  const order = ["Spatial Branding", "BX Design", "Exhibition", "Brand Strategy", "Contextual Design", "Furniture", "Object"];
+  const ul = document.createElement("ul");
+  ul.className = "info-list";
+  // All projects shortcut
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "info-link-btn";
+  allBtn.innerHTML = `<span>Selected Works</span><span class="meta-num">( ${ITEMS.filter(x => x.kind === "project").length} )</span>`;
+  allBtn.addEventListener("click", () => { activeFilter = null; setPage("projects"); });
+  const allLi = document.createElement("li");
+  allLi.appendChild(allBtn);
+  ul.appendChild(allLi);
+
+  order.forEach((cat) => {
+    const cnt = ITEMS.filter((x) => x.category && x.category.includes(cat)).length;
+    if (!cnt) return;
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "info-link-btn";
+    btn.innerHTML = `<span>${cat}</span><span class="meta-num">( ${cnt} )</span>`;
+    btn.addEventListener("click", () => {
+      activeFilter = { key: "category", value: cat };
+      setPage("projects");
+    });
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  host.innerHTML = "";
+  host.appendChild(ul);
+}
+
+/* Live Seoul Clock (KST) */
+function updateSeoulClock() {
+  const el = $("#seoulClock");
+  if (!el) return;
+  try {
+    const now = new Date();
+    const t = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(now);
+    el.textContent = `${t} KST`;
+  } catch (e) {
+    el.textContent = "KST";
+  }
+}
+updateSeoulClock();
+setInterval(updateSeoulClock, 1000);
+
 /* Events */
 $("#menuBtn").addEventListener("click", openMenu);
 $("#closeMenuBtn").addEventListener("click", closeMenu);
-$("#homeBtn").addEventListener("click", () => { activeFilter = null; closeMenu(); closeDetail(); renderMain(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-$("#yearBtn").addEventListener("click", () => { activeFilter = null; closeMenu(); closeDetail(); renderMain(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-$("#aboutShortcut").addEventListener("click", () => openDetail("010"));
+$("#homeBtn").addEventListener("click", () => { activeFilter = null; setPage("info"); });
+$("#navInfoBtn").addEventListener("click", () => setPage("info"));
+$("#navProjectsBtn").addEventListener("click", () => setPage("projects"));
+$("#navIndexBtn").addEventListener("click", () => setPage("index"));
+$("#infoReadCvBtn").addEventListener("click", () => openDetail("010"));
+$("#infoCvBtn").addEventListener("click", () => openDetail("010"));
+$("#infoStatementBtn").addEventListener("click", () => openDetail("011"));
 $("#clearFilterBtn").addEventListener("click", () => { activeFilter = null; renderMain(); });
-$("#gridModeBtn").addEventListener("click", () => { currentView = "grid"; renderMain(); });
-$("#listModeBtn").addEventListener("click", () => { currentView = "list"; renderMain(); });
+$("#gridModeBtn").addEventListener("click", () => { currentPage = "projects"; $("#navProjectsBtn").classList.add("active"); $("#navIndexBtn").classList.remove("active"); currentView = "grid"; renderMain(); });
+$("#listModeBtn").addEventListener("click", () => { currentPage = "index"; $("#navIndexBtn").classList.add("active"); $("#navProjectsBtn").classList.remove("active"); currentView = "list"; renderMain(); });
 $("#detailEsc").addEventListener("click", closeDetail);
 $("#prevProjBtn").addEventListener("click", () => stepDetail(-1));
 $("#nextProjBtn").addEventListener("click", () => stepDetail(1));
@@ -1551,7 +1914,7 @@ $("#lbNext").addEventListener("click", () => { lbIndex = (lbIndex + 1) % lbSlide
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
 
 menuDrawer.querySelectorAll("[data-action='home']").forEach((b) => {
-  b.addEventListener("click", () => { activeFilter = null; closeMenu(); closeDetail(); renderMain(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  b.addEventListener("click", () => { activeFilter = null; setPage("projects"); });
 });
 menuDrawer.querySelectorAll("[data-open]").forEach((b) => {
   b.addEventListener("click", () => { closeMenu(); openDetail(b.dataset.open); });
@@ -1571,10 +1934,13 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+buildInfoArchiveCounts();
 renderMain();
-// Deep link support (#001 ~ #009, #001/bx)
+// Deep link support (#info, #projects, #index, #001 ~ #011, #001/bx)
 const initParts = location.hash.replace("#", "").split("/");
-if (ITEMS.some((x) => x.id === initParts[0])) {
+if (initParts[0] === "projects" || initParts[0] === "index") {
+  setPage(initParts[0]);
+} else if (ITEMS.some((x) => x.id === initParts[0])) {
   openDetail(initParts[0], initParts[1] === "bx" ? "bx" : "overview");
 }
 </script>
