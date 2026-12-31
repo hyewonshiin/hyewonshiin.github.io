@@ -1022,20 +1022,66 @@
     justify-content: center;
     padding: calc(max(14px, env(safe-area-inset-top)) + 56px) clamp(14px, 1.6vw, 24px) max(42px, env(safe-area-inset-bottom));
     opacity: 0;
-    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    color: #24211c;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: hidden;
+    background: #faf9f5;
   }
   .gallery-landing.ghost-on .info-ghost {
-    opacity: 0.24;
+    opacity: 0.42;
+  }
+  .info-ghost .info-grid {
+    filter: blur(0.65px) contrast(0.94);
+    transform: scale(1.002);
+  }
+  /* Translucent tactile drafting vellum veil + subtle SVG paper fiber grain */
+  .tracing-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    background-image:
+      radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%),
+        rgba(246, 243, 236, 0.14) 0%,
+        rgba(246, 243, 236, 0.46) 55%,
+        rgba(242, 238, 229, 0.72) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat;
+    background-size: 100% 100%, 220px 220px;
+    backdrop-filter: blur(0.8px) sepia(0.06);
+    -webkit-backdrop-filter: blur(0.8px) sepia(0.06);
+  }
+  .gallery-landing.ghost-on .tracing-veil {
+    opacity: 1;
+  }
+  /* Crisp spotlight reveal right beneath the fingertip/cursor */
+  .info-ghost-sharp {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(max(14px, env(safe-area-inset-top)) + 56px) clamp(14px, 1.6vw, 24px) max(42px, env(safe-area-inset-bottom));
+    opacity: 0;
+    color: #1c1915;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(circle 210px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+    mask-image: radial-gradient(circle 210px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+  }
+  .gallery-landing.ghost-on .info-ghost-sharp {
+    opacity: 0.62;
+  }
+  .gallery-landing.ghost-on .info-bottom .b-left,
+  .gallery-landing.ghost-on .info-bottom .b-clock {
+    color: #3f3b35;
   }
   .info-ghost::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.28);
-    backdrop-filter: blur(0.4px);
-    -webkit-backdrop-filter: blur(0.4px);
-    pointer-events: none;
+    content: none;
   }
   .ribbon-stage {
     position: relative;
@@ -1354,6 +1400,8 @@
   <!-- First Screen: Cable Studio Inspired Floating Ribbon Gallery -->
   <main id="galleryLanding" class="gallery-landing" aria-label="Portfolio image gallery">
     <div id="infoGhost" class="info-ghost" aria-hidden="true"></div>
+    <div id="infoGhostSharp" class="info-ghost-sharp" aria-hidden="true"></div>
+    <div id="tracingVeil" class="tracing-veil" aria-hidden="true"></div>
     <div class="ribbon-stage">
       <div class="ribbon-grid" id="ribbonGrid"></div>
     </div>
@@ -1958,7 +2006,7 @@ function openDetail(id, subTab = "overview") {
       });
     } else if (it.slides.length === 0 && it.relatedId) {
       center.innerHTML = `
-        ${subTabHtml}
+        ${tabsHtml}
         <div class="doc-sheet" style="padding:clamp(28px,6vw,56px) clamp(18px,3vw,32px);border:1px solid #e6e6e6;background:#fafafa;">
           <p style="font-size:12px;color:#6e6e6e;margin-bottom:10px;letter-spacing:0.02em;">STRATEGY &amp; RESEARCH · PENDING PDF</p>
           <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">${it.title}</h2>
@@ -2303,17 +2351,24 @@ function buildInfoCapabilities() {
   host.appendChild(ul);
 }
 
-/* Tracing Paper Ghost Info Preview underneath Gallery */
+/* Tracing Paper Ghost Info Preview underneath Gallery (tactile vellum + fingertip spotlight) */
 function syncInfoGhost() {
   const ghost = $("#infoGhost");
+  const sharp = $("#infoGhostSharp");
   const srcGrid = $("#infoLanding .info-grid");
   if (!ghost || !srcGrid) return;
-  const clone = srcGrid.cloneNode(true);
-  // Strip IDs & interactive semantics on ghost copy
-  clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-  clone.querySelectorAll("button").forEach((b) => { b.tabIndex = -1; });
+  const makeClone = () => {
+    const c = srcGrid.cloneNode(true);
+    c.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    c.querySelectorAll("button").forEach((b) => { b.tabIndex = -1; });
+    return c;
+  };
   ghost.innerHTML = "";
-  ghost.appendChild(clone);
+  ghost.appendChild(makeClone());
+  if (sharp) {
+    sharp.innerHTML = "";
+    sharp.appendChild(makeClone());
+  }
 }
 
 /* Events */
@@ -2323,6 +2378,8 @@ $("#homeBtn").addEventListener("click", () => { activeFilter = null; setPage("ga
 const galleryEl = $("#galleryLanding");
 galleryEl.addEventListener("pointermove", (e) => {
   if (!document.body.classList.contains("mode-gallery")) return;
+  galleryEl.style.setProperty("--mx", `${e.clientX}px`);
+  galleryEl.style.setProperty("--my", `${e.clientY}px`);
   if (e.target.closest(".ribbon-item, .topbar, a, button")) {
     galleryEl.classList.remove("ghost-on");
   } else {
