@@ -2281,8 +2281,12 @@ function setPage(page) {
   closeMenu();
   closeDetail();
   window.scrollTo({ top: 0, behavior: "auto" });
-  if (page === "gallery") history.replaceState(null, "", location.pathname + location.search);
-  else history.replaceState(null, "", `#${page}`);
+  if (page === "gallery") {
+    history.replaceState(null, "", location.pathname + location.search);
+    requestAnimationFrame(() => requestAnimationFrame(() => centerMobileRibbon(true)));
+  } else {
+    history.replaceState(null, "", `#${page}`);
+  }
 }
 
 /* Cable Studio Inspired Floating Ribbon Gallery (12-col x 3-row Swiss band) */
@@ -2316,6 +2320,7 @@ function buildRibbonGallery() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `ribbon-item ${slot.cls}`.trim();
+    btn.dataset.id = slot.id;
     btn.style.gridColumn = String(slot.col);
     btn.style.gridRow = String(slot.row);
     btn.setAttribute("aria-label", `${it.id} ${it.title}`);
@@ -2333,6 +2338,26 @@ function buildRibbonGallery() {
     grid.appendChild(btn);
   });
 }
+
+/* Center mobile horizontal ribbon on col 9 (POSTURE) so neighbors peek on both left & right */
+let mobileRibbonUserScrolled = false;
+function centerMobileRibbon(force = false) {
+  if (!window.matchMedia("(max-width: 720px)").matches) return;
+  if (!force && mobileRibbonUserScrolled) return;
+  const stage = document.querySelector(".ribbon-stage");
+  const hero = stage?.querySelector('.ribbon-item[data-id="006"]');
+  if (!stage || !hero || stage.scrollWidth <= stage.clientWidth) return;
+  const target = Math.max(0, Math.round(hero.offsetLeft + hero.offsetWidth / 2 - stage.clientWidth / 2));
+  const prevSnap = stage.style.scrollSnapType;
+  stage.style.scrollSnapType = "none";
+  stage.scrollLeft = target;
+  requestAnimationFrame(() => { stage.style.scrollSnapType = prevSnap; });
+}
+(function bindMobileRibbonScrollFlag() {
+  const stage = document.querySelector(".ribbon-stage");
+  if (!stage) return;
+  stage.addEventListener("touchmove", () => { mobileRibbonUserScrolled = true; }, { passive: true });
+})();
 
 /* Capabilities -> Exact Mapped Projects on Info Landing */
 const CAPABILITIES = [
@@ -2455,6 +2480,8 @@ buildRibbonGallery();
 buildInfoCapabilities();
 syncInfoGhost();
 renderMain();
+requestAnimationFrame(() => requestAnimationFrame(() => centerMobileRibbon(false)));
+window.addEventListener("load", () => centerMobileRibbon(false));
 // Deep link support (#info, #projects, #index, #001 ~ #011, #001/bx)
 const initParts = location.hash.replace("#", "").split("/");
 if (initParts[0] === "info" || initParts[0] === "projects" || initParts[0] === "index") {
