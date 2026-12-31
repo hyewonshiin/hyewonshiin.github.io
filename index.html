@@ -1445,27 +1445,11 @@ const ITEMS = [
   {
     id: "007",
     kind: "project",
-    title: "1F Lobby & Bar COSMOS",
-    subtitle: "Hotel TRADIUP, Nagwon",
-    year: "2025",
-    period: "2025.07 — 2025.12",
-    category: ["Contextual Design", "Spatial Branding"],
-    roles: ["Site Supervision", "Fabrication", "Spatial Design"],
-    type: "Internship · Built Work",
-    location: "서울 종로구 낙원동",
-    tools: ["AutoCAD", "SketchUp", "Enscape"],
-    thumb: "assets/t07.jpg",
-    slides: Array.from({length: 3}, (_, i) => `assets/p07_${String(i+1).padStart(2,"0")}.jpg`),
-    summary: "낙원동 호텔 리모델링 현장에서 진행한 로비·바 공간 작업입니다. 노출된 전선관과 어우러지는 아연도금 펜던트 조명(전산볼트·캡너트·디밍 3000K)을 제작하고, 낮의 리셉션과 저녁 바의 조도·천장 그리드를 분리 설계했습니다. (사진 김동규)"
-  },
-  {
-    id: "008",
-    kind: "project",
     title: "솔송주 헤리티지 서울",
     subtitle: "Solssongju Flagship Proposal",
     year: "2024",
     period: "2024.08 — 2024.12",
-    category: ["Spatial Branding", "Brand Strategy"],
+    category: ["Spatial Design", "Spatial Branding", "Brand Strategy"],
     roles: ["Strategy", "BI · Graphic", "Spatial Design"],
     type: "Team (3) · Flagship Proposal",
     location: "서울 종로구 송현광장 인근",
@@ -1475,13 +1459,13 @@ const ITEMS = [
     summary: "500년 역사의 가양주 솔송주가 가진 전통성을 브랜드 아이덴티티로 확장한 플래그십 스토어 제안입니다. 쌓이고 갈라진 소나무 질감에서 출발한 동선과, 맨발로 재료를 느끼는 시향 공간, 전통주 문화 ‘유상곡수연’을 재해석한 물길 바를 설계했습니다."
   },
   {
-    id: "009",
+    id: "008",
     kind: "project",
     title: "Face Distorting Eyewears",
     subtitle: "Design a Future · Object",
     year: "2023",
     period: "2023.07 (1개월)",
-    category: ["Object"],
+    category: ["Furniture&Objet", "Object"],
     roles: ["Object Design", "3D Modeling"],
     type: "Individual · Concept Work",
     location: "Speculative Scenario",
@@ -1489,6 +1473,24 @@ const ITEMS = [
     thumb: "assets/t09.jpg",
     slides: Array.from({length: 5}, (_, i) => `assets/p09_${String(i+1).padStart(2,"0")}.jpg`),
     summary: "개성 사회가 극단으로 치달아 정형보다 비정형·비대칭을 미의 기준으로 삼는 가상의 미래 시나리오를 설정하고, 얼굴 형태 보정을 목적으로 하는 아이웨어 오브젝트(Type A · Type B)를 디자인했습니다."
+  },
+  {
+    id: "009",
+    kind: "project",
+    title: "bye, dealer — Strategy & Research",
+    subtitle: "Brand Strategy Analysis · Coming Soon",
+    year: "2026",
+    period: "In Progress",
+    category: ["Strategy & Research"],
+    roles: ["Strategy", "Research"],
+    type: "Team (2) · Strategy Deck",
+    location: "인천 중구 영종순환로 900번길 30",
+    tools: ["Research", "Strategy"],
+    thumb: "assets/t01.jpg",
+    slides: [],
+    relatedId: "001",
+    relatedLabel: "→ bye, dealer 공간 · BX 결과물 보기 (001)",
+    summary: "bye, dealer의 시장 리서치와 브랜드 전략 분석 파트를 별도로 수록할 페이지입니다. 전략 분석 PDF가 준비되는 대로 업데이트될 예정이며, 기존 공간 · BX 디자인 결과물은 아래 바로가기에서 확인하실 수 있습니다."
   },
   {
     id: "010",
@@ -1748,6 +1750,20 @@ function openDetail(id, subTab = "overview") {
           if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
+    } else if (it.slides.length === 0 && it.relatedId) {
+      center.innerHTML = `
+        ${subTabHtml}
+        <div class="doc-sheet" style="padding:clamp(28px,6vw,56px) clamp(18px,3vw,32px);border:1px solid #e6e6e6;background:#fafafa;">
+          <p style="font-size:12px;color:#6e6e6e;margin-bottom:10px;letter-spacing:0.02em;">STRATEGY &amp; RESEARCH · PENDING PDF</p>
+          <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">${it.title}</h2>
+          <p style="word-break:keep-all;color:#333;max-width:48ch;margin-bottom:24px;">${it.summary}</p>
+          <button type="button" data-goto-related="${it.relatedId}" style="display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:#111111;color:#ffffff;font-size:13px;font-weight:500;">
+            ${it.relatedLabel || "→ 공간 디자인 결과물 보기"}
+          </button>
+        </div>
+      `;
+      const relBtn = center.querySelector("[data-goto-related]");
+      if (relBtn) relBtn.addEventListener("click", () => openDetail(relBtn.dataset.gotoRelated));
     } else {
       const bridgeHtml = hasBB ? `
         <button type="button" class="bx-bridge" data-subtab="bx" aria-label="Open BX Brand Book (110 pages)">
@@ -1935,16 +1951,15 @@ const RIBBON_SLOTS = [
   // Row 1 (cols 1..12)
   { id: "001", src: "assets/t01.jpg", col: 2, row: 1, cls: "" },
   { id: "002", src: "assets/t02.jpg", col: 3, row: 1, cls: "shape-wide" },
-  { id: "008", src: "assets/t08.jpg", col: 7, row: 1, cls: "shape-wide" },
+  { id: "007", src: "assets/t08.jpg", col: 7, row: 1, cls: "shape-wide" },
   { id: "004", src: "assets/t04.jpg", col: 8, row: 1, cls: "" },
-  { id: "009", src: "assets/t09.jpg", col: 10, row: 1, cls: "shape-wide" },
+  { id: "008", src: "assets/t09.jpg", col: 10, row: 1, cls: "shape-wide" },
   // Row 2 (cols 1..12)
   { id: "001", src: "assets/p01_06.jpg", col: 1, row: 2, cls: "m-skip" },
   { id: "005", src: "assets/t05.jpg", col: 4, row: 2, cls: "" },
   { id: "003", src: "assets/t03.jpg", col: 6, row: 2, cls: "" },
   { id: "006", src: "assets/t06.jpg", col: 9, row: 2, cls: "" },
-  { id: "007", src: "assets/t07.jpg", col: 11, row: 2, cls: "shape-wide" },
-  { id: "008", src: "assets/p08_04.jpg", col: 12, row: 2, cls: "m-skip" },
+  { id: "007", src: "assets/p08_04.jpg", col: 11, row: 2, cls: "shape-wide m-skip" },
   // Row 3 (cols 1..12)
   { id: "002", src: "assets/p02_02.jpg", col: 5, row: 3, cls: "shape-wide top-align m-skip" },
   { id: "011", src: "assets/spin.jpg", col: 10, row: 3, cls: "top-align" }
@@ -1982,11 +1997,12 @@ function buildRibbonGallery() {
 
 /* Capabilities -> Exact Mapped Projects on Info Landing */
 const CAPABILITIES = [
-  { label: "Spatial Design", ids: ["002", "008", "003"] },          // 해충 위령제, 솔송주, 호텔트레디업
-  { label: "Furniture&Objet", ids: ["004", "006", "009"] },         // 졸업전시 모듈, POSTURE REVEALS ATTITUDE, 아이웨어
+  { label: "Spatial Design", ids: ["002", "007", "003"] },          // 해충 위령제, 솔송주, 호텔트레디업
+  { label: "Furniture&Objet", ids: ["004", "006", "008"] },         // 졸업전시 모듈, POSTURE REVEALS ATTITUDE, 아이웨어
   { label: "Exhibition Planning", ids: ["002", "004"] },            // 해충 위령제, 졸업전시 모듈
   { label: "Brand Identity", ids: ["001"] },                        // 바이딜러
-  { label: "Strategy & Research", ids: ["005"] }                    // 마주앉다
+  { label: "Strategy & Research", ids: ["009"] },                   // 바이딜러 전략 분석 (추후 PDF + 001 바로가기)
+  { label: "Editorial & Research", ids: ["005"] }                   // 마주 앉다
 ];
 
 function buildInfoCapabilities() {
