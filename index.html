@@ -2049,7 +2049,7 @@ const ITEMS = [
     type: "Team (2) · Brand Experience Proposal",
     location: "인천 중구 영종순환로 900번길 30",
     tools: ["SketchUp", "Illustrator", "Enscape", "Figma"],
-    thumb: "assets/t01.jpg",
+    thumb: "assets/p01_01.jpg",
     slides: [
       "assets/p01_01.jpg",
       "assets/p01_02.jpg",
@@ -2062,7 +2062,7 @@ const ITEMS = [
       "assets/p01_10.jpg",
       "assets/p01_11.jpg"
     ],
-    bxCover: "assets/bb_ch5_app.jpg",
+    bxCover: "assets/bb_ch5.jpg",
     brandbook: {
       totalPages: 110,
       sections: [
@@ -2211,11 +2211,43 @@ const ITEMS = [
     type: "Team (2) · Strategy Deck",
     location: "인천 중구 영종순환로 900번길 30",
     tools: ["Research", "Strategy"],
-    thumb: "assets/t01.jpg",
+    thumb: "assets/p01_01.jpg",
     slides: [],
     relatedId: "001",
     relatedLabel: "→ bye, dealer 공간 · BX 결과물 보기 (001)",
     summary: "bye, dealer의 시장 리서치와 브랜드 전략 분석 파트를 별도로 수록할 페이지입니다. 전략 분석 PDF가 준비되는 대로 업데이트될 예정이며, 기존 공간 · BX 디자인 결과물은 아래 바로가기에서 확인하실 수 있습니다."
+  },
+  {
+    id: "012",
+    kind: "project",
+    title: "사각",
+    subtitle: "필사 모임 집단 · Brand Identity",
+    year: "2021",
+    period: "2021.11 — 2021.12 (1개월)",
+    category: ["Visual Design", "Brand Identity"],
+    roles: ["Brand Identity", "Typography", "Pattern"],
+    type: "Individual (100%)",
+    location: "Community Branding",
+    tools: ["Procreate"],
+    thumb: "assets/t12.jpg",
+    slides: Array.from({length: 4}, (_, i) => `assets/p12_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "글쓰기의 사유와 감각을 시각화한 룩앤필 디자인을 통해 커뮤니티 정체성을 구축한 필사 모임 집단 ‘사각(寫刻)’의 브랜드 아이덴티티 작업입니다. 종이와 필기구의 마찰 소리, 마음에 새기는 행위에서 출발해 로고·서체·패턴을 손글씨의 결로 전개했습니다."
+  },
+  {
+    id: "013",
+    kind: "project",
+    title: "숲 (SOUP)",
+    subtitle: "Zero Waste Brand · Brand Identity",
+    year: "2022",
+    period: "2022.05 — 2022.06 (1개월)",
+    category: ["Visual Design", "Brand Identity"],
+    roles: ["Concept", "Brand Identity", "Pattern"],
+    type: "Individual (100%)",
+    location: "Zero Waste Shop",
+    tools: ["Illustrator", "Photoshop"],
+    thumb: "assets/p13_04.jpg",
+    slides: Array.from({length: 7}, (_, i) => `assets/p13_${String(i+1).padStart(2,"0")}.jpg`),
+    summary: "‘우리는 모두 숲으로 돌아간다’는 메시지 아래, 새순을 펼치기 직전의 덩어리와 자연스러운 곡선에서 모티브를 얻어 브랜드 컨셉, 로고 매뉴얼, 컬러 시스템, 패턴, 패키지·공간 적용까지 개발한 제로웨이스트 숍 ‘숲(SOUP)’의 아이덴티티 작업입니다."
   },
   {
     id: "010",
@@ -2861,7 +2893,7 @@ function setPage(page) {
 /* 12 Unique Works on First Screen (8 existing projects + 4 upcoming slots; no duplicates, no essay) */
 const RIBBON_SLOTS = [
   // Row 1 (cols 1..12)
-  { id: "001", src: "assets/t01.jpg", col: 2, row: 1, cls: "" },
+  { id: "001", src: "assets/p01_01.jpg", col: 2, row: 1, cls: "" },
   { id: "002", src: "assets/t02.jpg", col: 3, row: 1, cls: "shape-wide" },
   { id: "007", src: "assets/t08.jpg", col: 7, row: 1, cls: "shape-wide" },
   { id: "004", src: "assets/t04.jpg", col: 8, row: 1, cls: "" },
@@ -2871,9 +2903,9 @@ const RIBBON_SLOTS = [
   { id: "005", src: "assets/t05.jpg", col: 4, row: 2, cls: "" },
   { id: "003", src: "assets/t03.jpg", col: 6, row: 2, cls: "" },
   { id: "006", src: "assets/t06.jpg", col: 9, row: 2, cls: "" },
-  { id: "ph-sagak", placeholder: true, label: "사각", cat: "Visual Design", col: 11, row: 2, cls: "shape-wide" },
+  { id: "012", src: "assets/t12.jpg", col: 11, row: 2, cls: "shape-wide" },
   // Row 3 (cols 1..12)
-  { id: "ph-sup", placeholder: true, label: "숲", cat: "Visual Design", col: 5, row: 3, cls: "shape-wide top-align" },
+  { id: "013", src: "assets/p13_04.jpg", col: 5, row: 3, cls: "shape-wide top-align" },
   { id: "ph-spiralis", placeholder: true, label: "스피랄리스 타이포", cat: "Visual Design", col: 10, row: 3, cls: "top-align" }
 ];
 
@@ -2972,9 +3004,9 @@ const CAPABILITIES = [
   { label: "Strategy & Research", ids: ["009"] },                   // 바이딜러 전략 분석 (추후 PDF + 001 바로가기)
   { label: "Editorial & Research", ids: ["005"] },                  // 마주 앉다
   { label: "Printmaking", items: [{ no: "—", title: "판화 프로젝트", year: "예정" }] },
-  { label: "Visual Design", items: [
-    { no: "—", title: "사각", year: "예정" },
-    { no: "—", title: "숲", year: "예정" },
+  { label: "Visual Design", mixed: [
+    { id: "012" },
+    { id: "013" },
     { no: "—", title: "스피랄리스 타이포", year: "예정" }
   ]}
 ];
@@ -2987,41 +3019,45 @@ function buildInfoCapabilities() {
   const wrap = document.createElement("div");
   wrap.className = "info-cat-index";
   CAPABILITIES.forEach((cap) => {
-    const count = cap.ids ? cap.ids.length : (cap.items ? cap.items.length : 0);
+    const count = cap.mixed ? cap.mixed.length : (cap.ids ? cap.ids.length : (cap.items ? cap.items.length : 0));
     const group = document.createElement("div");
     group.className = "info-cat-group";
     group.innerHTML = `<div class="info-cat-head"><strong>${cap.label}</strong><span>(${count})</span></div>`;
     const ul = document.createElement("ul");
     ul.className = "info-cat-list";
-    if (cap.items) {
-      cap.items.forEach((ph) => {
-        const li = document.createElement("li");
-        li.innerHTML = `<div class="info-cat-btn" style="cursor:default;color:#888888;"><span class="p-no">${ph.no}</span><span class="p-name">${ph.title}</span><span class="p-yr">${ph.year}</span></div>`;
-        ul.appendChild(li);
+    const appendProjectBtn = (pid) => {
+      const it = ITEMS.find((x) => x.id === pid);
+      if (!it) return;
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "info-cat-btn";
+      btn.innerHTML = `<span class="p-no">${it.id}</span><span class="p-name">${it.title}</span><span class="p-yr">${it.year}</span>`;
+      btn.addEventListener("mouseenter", () => {
+        if (preview && previewImg && it.thumb) {
+          previewImg.src = it.thumb;
+          previewImg.alt = it.title;
+          preview.classList.add("show");
+        }
       });
+      btn.addEventListener("mouseleave", () => {
+        if (preview) preview.classList.remove("show");
+      });
+      btn.addEventListener("click", () => openDetail(it.id));
+      li.appendChild(btn);
+      ul.appendChild(li);
+    };
+    const appendPlaceholder = (ph) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="info-cat-btn" style="cursor:default;color:#888888;"><span class="p-no">${ph.no}</span><span class="p-name">${ph.title}</span><span class="p-yr">${ph.year}</span></div>`;
+      ul.appendChild(li);
+    };
+    if (cap.mixed) {
+      cap.mixed.forEach((entry) => entry.id ? appendProjectBtn(entry.id) : appendPlaceholder(entry));
+    } else if (cap.items) {
+      cap.items.forEach(appendPlaceholder);
     } else {
-      cap.ids.forEach((pid) => {
-        const it = ITEMS.find((x) => x.id === pid);
-        if (!it) return;
-        const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "info-cat-btn";
-        btn.innerHTML = `<span class="p-no">${it.id}</span><span class="p-name">${it.title}</span><span class="p-yr">${it.year}</span>`;
-        btn.addEventListener("mouseenter", () => {
-          if (preview && previewImg && it.thumb) {
-            previewImg.src = it.thumb;
-            previewImg.alt = it.title;
-            preview.classList.add("show");
-          }
-        });
-        btn.addEventListener("mouseleave", () => {
-          if (preview) preview.classList.remove("show");
-        });
-        btn.addEventListener("click", () => openDetail(it.id));
-        li.appendChild(btn);
-        ul.appendChild(li);
-      });
+      cap.ids.forEach(appendProjectBtn);
     }
     group.appendChild(ul);
     wrap.appendChild(group);
