@@ -632,11 +632,37 @@
   }
   .proj-ed {
     width: 100%;
-    max-width: 1180px;
+    max-width: 1440px;
     margin: 0 auto;
-    padding: max(18px, env(safe-area-inset-top)) clamp(18px, 2.8vw, 44px) max(32px, env(safe-area-inset-bottom));
+    padding: max(18px, env(safe-area-inset-top)) clamp(16px, 2.4vw, 36px) max(32px, env(safe-area-inset-bottom));
     color: #111111;
     background: #ffffff;
+  }
+  .proj-ed.proj-ed-narrow .proj-ed-stream {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  .proj-ed-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    line-height: 0;
+  }
+  .proj-ed-stream .proj-ed-plate {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #ffffff;
+    cursor: zoom-in;
+    line-height: 0;
+  }
+  .proj-ed-stream .proj-ed-plate img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .proj-ed-top {
     display: grid;
@@ -2475,44 +2501,11 @@ function buildPlateHtml(src, alt, idx, total, capText, eager = false) {
 }
 
 function buildProjectPlatesLayout(it) {
-  const s = it.slides;
-  const total = s.length;
-  // Curated editorial rhythm for 001 bye, dealer based on real aspect ratios
-  if (it.id === "001" && total === 10) {
-    return `
-      <div class="proj-ed-row-full">${buildPlateHtml(s[1], `${it.title} — plate 2`, 1, total, "Overview Spread", true)}</div>
-      <div class="proj-ed-row-pair ratio-4-5">
-        ${buildPlateHtml(s[2], `${it.title} — plate 3`, 2, total, "Concept & Material")}
-        ${buildPlateHtml(s[3], `${it.title} — plate 4`, 3, total, "Spatial Study")}
-      </div>
-      <div class="proj-ed-row-pair ratio-6-7">
-        ${buildPlateHtml(s[4], `${it.title} — plate 5`, 4, total, "Vertical Plate")}
-        ${buildPlateHtml(s[5], `${it.title} — plate 6`, 5, total, "Vertical Plate")}
-      </div>
-      <div class="proj-ed-row-full">${buildPlateHtml(s[6], `${it.title} — plate 7`, 6, total, "Perspective")}</div>
-      <div class="proj-ed-row-full">${buildPlateHtml(s[7], `${it.title} — plate 8`, 7, total, "Panorama")}</div>
-      <div class="proj-ed-row-full">${buildPlateHtml(s[8], `${it.title} — plate 9`, 8, total, "Identity & Detail")}</div>
-      <div class="proj-ed-row-full">${buildPlateHtml(s[9], `${it.title} — plate 10`, 9, total, "Closing Strip")}</div>
-    `;
-  }
-  // Auto Swiss rhythm for landscape projects (002~008): plates[0] is hero, rest pair up cleanly
-  const rest = s.slice(1);
-  const rows = [];
-  for (let i = 0; i < rest.length; i += 2) {
-    const aIdx = i + 1;
-    if (i + 1 < rest.length) {
-      const bIdx = i + 2;
-      rows.push(`<div class="proj-ed-row-pair">
-        ${buildPlateHtml(rest[i], `${it.title} — plate ${aIdx + 1}`, aIdx, total, it.title, i < 2)}
-        ${buildPlateHtml(rest[i + 1], `${it.title} — plate ${bIdx + 1}`, bIdx, total, it.title, i < 2)}
-      </div>`);
-    } else {
-      rows.push(`<div class="proj-ed-row-full">
-        ${buildPlateHtml(rest[i], `${it.title} — plate ${aIdx + 1}`, aIdx, total, it.title)}
-      </div>`);
-    }
-  }
-  return rows.join("");
+  return it.slides.map((src, idx) => `
+    <button type="button" class="proj-ed-plate" data-idx="${idx}" aria-label="${it.title} — plate ${idx + 1} enlarge">
+      <img src="${src}" alt="${it.title} — plate ${idx + 1}" loading="${idx < 2 ? "eager" : "lazy"}" />
+    </button>
+  `).join("");
 }
 
 function openDetail(id, subTab = "overview") {
@@ -2586,38 +2579,23 @@ function openDetail(id, subTab = "overview") {
           <div class="proj-ed-foot-spec-note">Project Specification</div>
           ${specHtml}
         </div>`;
-    } else if (it.id === "001") {
-      // Portrait hero split (gr-os architects reference) + curated plates
+    } else {
+      // Seamless full-width continuous vertical scroll for all projects (zero gaps, zero plate captions)
       bodyHtml = `
-        <div class="proj-ed-hero-split">
-          ${buildPlateHtml(it.slides[0], `${it.title} — plate 1`, 0, it.slides.length, "Cover Plate", true)}
-          <div class="proj-ed-meta-col">${specHtml}</div>
-        </div>
-        <div class="proj-ed-plates">
+        <div class="proj-ed-stream">
           ${buildProjectPlatesLayout(it)}
         </div>
         ${hasBB ? `<button type="button" class="proj-ed-bb-bridge" data-subtab="bx">
           <span>BX · Brand Book 자세히 보기 →</span>
           <span class="sub">${it.brandbook.totalPages}p · 6 Chapters</span>
-        </button>` : ""}`;
-    } else {
-      // Full-bleed hero (Creative Studio reference) + rhythmic pairs (no caption clutter beneath plates)
-      bodyHtml = `
-        <div class="proj-ed-row-full">
-          <button type="button" class="proj-ed-plate" data-idx="0" aria-label="${it.title} — plate 1 enlarge">
-            <img src="${it.slides[0]}" alt="${it.title} — plate 1" loading="eager" />
-          </button>
-        </div>
-        <div class="proj-ed-plates" style="margin-top: clamp(16px, 2.2vw, 32px);">
-          ${buildProjectPlatesLayout(it)}
-        </div>
+        </button>` : ""}
         <div class="proj-ed-foot-spec">
           <div class="proj-ed-foot-spec-note">Project Specification</div>
           ${specHtml}
         </div>`;
     }
 
-    ed.innerHTML = `<article class="proj-ed">
+    ed.innerHTML = `<article class="proj-ed${it.id === "001" ? " proj-ed-narrow" : ""}">
       <div class="proj-ed-top">
         <div class="proj-ed-top-left">
           <button type="button" class="back-arrow-btn" id="projBackBtn" aria-label="뒤로가기">←</button>
