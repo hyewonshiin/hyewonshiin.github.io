@@ -632,7 +632,7 @@
   }
   .proj-ed {
     width: 100%;
-    max-width: 1680px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: max(18px, env(safe-area-inset-top)) clamp(18px, 2.8vw, 44px) max(32px, env(safe-area-inset-bottom));
     color: #111111;
@@ -2469,12 +2469,9 @@ function specRow(label, valueHtml) {
 }
 
 function buildPlateHtml(src, alt, idx, total, capText, eager = false) {
-  return `<div>
-    <button type="button" class="proj-ed-plate" data-idx="${idx}" aria-label="${alt} enlarge">
-      <img src="${src}" alt="${alt}" loading="${eager ? "eager" : "lazy"}" />
-    </button>
-    <div class="proj-ed-cap"><span>${capText}</span><span>${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span></div>
-  </div>`;
+  return `<button type="button" class="proj-ed-plate" data-idx="${idx}" aria-label="${alt} enlarge">
+    <img src="${src}" alt="${alt}" loading="${eager ? "eager" : "lazy"}" />
+  </button>`;
 }
 
 function buildProjectPlatesLayout(it) {
@@ -2604,17 +2601,12 @@ function openDetail(id, subTab = "overview") {
           <span class="sub">${it.brandbook.totalPages}p · 6 Chapters</span>
         </button>` : ""}`;
     } else {
-      // Full-bleed hero + meta strip (Creative Studio reference) + rhythmic pairs (Template.Systems / Studio Patina)
+      // Full-bleed hero (Creative Studio reference) + rhythmic pairs (no caption clutter beneath plates)
       bodyHtml = `
         <div class="proj-ed-row-full">
           <button type="button" class="proj-ed-plate" data-idx="0" aria-label="${it.title} — plate 1 enlarge">
             <img src="${it.slides[0]}" alt="${it.title} — plate 1" loading="eager" />
           </button>
-          <div class="proj-ed-strip">
-            <div><strong>${it.title}</strong></div>
-            <div>${it.roles.join(", ")}</div>
-            <div class="s-right">${it.location} · ${it.year}</div>
-          </div>
         </div>
         <div class="proj-ed-plates" style="margin-top: clamp(16px, 2.2vw, 32px);">
           ${buildProjectPlatesLayout(it)}
@@ -2634,8 +2626,7 @@ function openDetail(id, subTab = "overview") {
         </div>
         <div class="proj-ed-cat-sm">${it.category.join(" · ")}</div>
         <div class="proj-ed-top-right">
-          <span>${hasBB && currentSubTab === "bx" ? `${it.brandbook.totalPages}p` : `${it.slides.length} Plates`}</span>
-          <span>${it.year}</span>
+          <span>${hasBB && currentSubTab === "bx" ? `${it.brandbook.totalPages}p` : it.year}</span>
         </div>
       </div>
 
