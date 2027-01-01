@@ -1669,7 +1669,7 @@
   }
   .info-grid {
     width: 100%;
-    max-width: 1440px;
+    max-width: 1520px;
     margin: 0 auto;
     padding: clamp(16px, 4vh, 48px) 0;
     display: flex;
@@ -1678,7 +1678,7 @@
   }
   .info-row {
     display: grid;
-    grid-template-columns: minmax(120px, 0.42fr) minmax(0, 1.58fr);
+    grid-template-columns: minmax(90px, 0.2fr) minmax(0, 1.8fr);
     gap: 16px clamp(20px, 3vw, 48px);
     align-items: start;
   }
@@ -1706,8 +1706,8 @@
   }
   .info-cat-index {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 3.2vw, 40px) clamp(24px, 3.6vw, 56px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 32px) clamp(18px, 2.2vw, 32px);
   }
   .info-cat-group {
     border-top: 1px solid #ececec;
@@ -1782,9 +1782,14 @@
     object-fit: cover;
     display: block;
   }
+  @media (max-width: 1080px) {
+    .info-cat-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 820px) {
-    .info-cat-index { grid-template-columns: 1fr; }
     .info-thumb-preview { display: none; }
+  }
+  @media (max-width: 600px) {
+    .info-cat-index { grid-template-columns: 1fr; }
   }
   .info-label {
     font-size: 12.5px;
@@ -1943,9 +1948,7 @@
         <div class="info-value">
           <p>결과물의 형태가 만들어지기까지의 맥락과 이야기에 관심이 많습니다. 하나의 질문에서 출발해 대상을 바라보는 관점을 만들고, 그 안의 맥락을 조사하며, 하나의 내러티브로 정리해 적합한 매체로 전달합니다.</p>
           <div class="info-bio-actions">
-            <button id="infoReadCvBtn" type="button">CV 자세히 보기 →</button>
-            <button id="infoStatementBtn" type="button">Statement</button>
-            <a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>
+            <button id="infoReadCvBtn" type="button">Full CV</button>
           </div>
         </div>
       </div>
@@ -1962,8 +1965,7 @@
       <div class="b-left">Seoul, KR</div>
       <div class="b-clock">Context to Framework.</div>
       <div class="b-right">
-        <button id="infoCvBtn" type="button">CV</button>
-        <a href="mailto:hyewonshiin@gmail.com">Email</a>
+        <a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>
       </div>
     </footer>
   </main>
@@ -2052,7 +2054,7 @@ const ITEMS = [
     subtitle: "by hey dealer",
     year: "2026",
     period: "2026.03 — 2026.11",
-    category: ["Spatial Branding", "BX Design", "Brand Strategy"],
+    category: ["Branding & Visual"],
     roles: ["Strategy", "BI · Graphic", "Spatial Design"],
     type: "Team (2) · Brand Experience Proposal",
     location: "인천 중구 영종순환로 900번길 30",
@@ -2102,7 +2104,7 @@ const ITEMS = [
     subtitle: "Cesco Special Pop-up Exhibition",
     year: "2024",
     period: "2024.03 — 2024.06",
-    category: ["Exhibition", "BX Design", "Brand Strategy"],
+    category: ["Spatial Strategy"],
     roles: ["Strategy", "Spatial Design"],
     type: "Team (3) · Proposal",
     location: "성수 대림창고 (가상 사이트)",
@@ -2118,7 +2120,7 @@ const ITEMS = [
     subtitle: "Contextual Design & Signage",
     year: "2025",
     period: "2025.08 — 2025.11",
-    category: ["Spatial Branding", "Contextual Design", "BX Design"],
+    category: ["Spatial Strategy"],
     roles: ["Spatial Design", "Site Supervision", "BI · Graphic"],
     type: "Internship · design studio PPM",
     location: "서울 종로구 익선동",
@@ -2134,7 +2136,7 @@ const ITEMS = [
     subtitle: "Graduation Exhibition Fixtures",
     year: "2026",
     period: "2026.08 — 2026.10",
-    category: ["Display System", "Exhibition"],
+    category: ["Furniture & Objet"],
     roles: ["Spatial Design", "Fabrication"],
     type: "Team (3) · Built Work",
     location: "국민대학교 졸업전시",
@@ -2150,7 +2152,7 @@ const ITEMS = [
     subtitle: "Editorial & Visual Research · Jeju",
     year: "2024",
     period: "2024.09 — 2024.12",
-    category: ["Editorial · Research", "Contextual Design", "Furniture"],
+    category: ["Artisan"],
     roles: ["Editorial", "Spatial Design", "Fabrication"],
     type: "Team (2) · Exhibition",
     location: "제주 제주시 조천읍 선흘리",
@@ -2166,7 +2168,7 @@ const ITEMS = [
     subtitle: "Furniture Design",
     year: "2024",
     period: "2024.03 — 2024.06",
-    category: ["Furniture"],
+    category: ["Furniture & Objet"],
     roles: ["Fabrication", "Spatial Design"],
     type: "Team (2) · Built Work",
     location: "성수 뎁센드2 갤러리 전시",
@@ -2182,7 +2184,7 @@ const ITEMS = [
     subtitle: "Solssongju Flagship Proposal",
     year: "2024",
     period: "2024.08 — 2024.12",
-    category: ["Spatial Design", "Spatial Branding", "Brand Strategy"],
+    category: ["Spatial Strategy"],
     roles: ["Strategy", "BI · Graphic", "Spatial Design"],
     type: "Team (3) · Flagship Proposal",
     location: "서울 종로구 송현광장 인근",
@@ -2198,7 +2200,7 @@ const ITEMS = [
     subtitle: "Design a Future · Object",
     year: "2023",
     period: "2023.07 (1개월)",
-    category: ["Furniture&Objet", "Object"],
+    category: ["Furniture & Objet"],
     roles: ["Object Design", "3D Modeling"],
     type: "Individual · Concept Work",
     location: "Speculative Scenario",
@@ -2214,7 +2216,7 @@ const ITEMS = [
     subtitle: "Brand Strategy Analysis · Coming Soon",
     year: "2026",
     period: "In Progress",
-    category: ["Strategy & Research"],
+    category: ["Branding & Visual"],
     roles: ["Strategy", "Research"],
     type: "Team (2) · Strategy Deck",
     location: "인천 중구 영종순환로 900번길 30",
@@ -2232,7 +2234,7 @@ const ITEMS = [
     subtitle: "필사 모임 집단 · Brand Identity",
     year: "2021",
     period: "2021.11 — 2021.12 (1개월)",
-    category: ["Visual Design", "Brand Identity"],
+    category: ["Branding & Visual"],
     roles: ["Brand Identity", "Typography", "Pattern"],
     type: "Individual (100%)",
     location: "Community Branding",
@@ -2248,7 +2250,7 @@ const ITEMS = [
     subtitle: "Zero Waste Brand · Brand Identity",
     year: "2022",
     period: "2022.05 — 2022.06 (1개월)",
-    category: ["Visual Design", "Brand Identity"],
+    category: ["Branding & Visual"],
     roles: ["Concept", "Brand Identity", "Pattern"],
     type: "Individual (100%)",
     location: "Zero Waste Shop",
@@ -2944,17 +2946,18 @@ function scheduleMobileCenter(force = false) {
 
 /* Capabilities -> Exact Mapped Projects on Info Landing */
 const CAPABILITIES = [
-  { label: "Spatial Design", ids: ["002", "007", "003"] },          // 해충 위령제, 솔송주, 호텔트레디업
-  { label: "Furniture&Objet", ids: ["004", "006", "008"] },         // 졸업전시 모듈, POSTURE REVEALS ATTITUDE, 아이웨어
-  { label: "Exhibition Planning", ids: ["002", "004"] },            // 해충 위령제, 졸업전시 모듈
-  { label: "Brand Identity", ids: ["001"] },                        // 바이딜러
-  { label: "Strategy & Research", ids: ["009"] },                   // 바이딜러 전략 분석 (추후 PDF + 001 바로가기)
-  { label: "Editorial & Research", ids: ["005"] },                  // 마주 앉다
-  { label: "Printmaking", items: [{ no: "—", title: "판화 프로젝트", year: "예정" }] },
-  { label: "Visual Design", mixed: [
+  { label: "Spatial Strategy", ids: ["002", "003", "007"] },      // 해충 위령제, 호텔 트레디업, 솔송주
+  { label: "Branding & Visual", mixed: [                           // 바이딜러(공간·전략), 사각, 숲, 스피랄리스
+    { id: "001" },
+    { id: "009" },
     { id: "012" },
     { id: "013" },
     { no: "—", title: "스피랄리스 타이포", year: "예정" }
+  ]},
+  { label: "Furniture & Objet", ids: ["004", "006", "008"] },      // 졸업전시 모듈, POSTURE REVEALS ATTITUDE, 아이웨어
+  { label: "Artisan", mixed: [                                     // 수작업·물성·판화
+    { id: "005" },
+    { no: "—", title: "판화 프로젝트", year: "예정" }
   ]}
 ];
 
@@ -3060,8 +3063,6 @@ $("#navInfoBtn").addEventListener("click", () => setPage("info"));
 $("#navProjectsBtn").addEventListener("click", () => setPage("gallery"));
 $("#navIndexBtn").addEventListener("click", () => setPage("cv"));
 $("#infoReadCvBtn").addEventListener("click", () => openDetail("010"));
-$("#infoCvBtn").addEventListener("click", () => openDetail("010"));
-$("#infoStatementBtn").addEventListener("click", () => openDetail("011"));
 $("#clearFilterBtn").addEventListener("click", () => { activeFilter = null; renderMain(); });
 $("#gridModeBtn").addEventListener("click", () => { setPage("info"); });
 $("#listModeBtn").addEventListener("click", () => { setPage("info"); });
