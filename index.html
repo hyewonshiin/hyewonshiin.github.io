@@ -430,8 +430,9 @@
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
-    padding: max(20px, env(safe-area-inset-top)) clamp(22px, 3vw, 44px) max(32px, env(safe-area-inset-bottom));
+    padding: max(22px, env(safe-area-inset-top)) clamp(22px, 3vw, 44px) max(26px, env(safe-area-inset-bottom));
     flex-direction: column;
+    justify-content: space-between;
     background: #ffffff;
     color: #111111;
   }
@@ -441,136 +442,155 @@
   .cv-pdf-head {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: clamp(28px, 4.5vh, 52px);
+    margin-bottom: clamp(20px, 3.2vh, 36px);
   }
-  .cv-pdf-title {
-    font-size: clamp(22px, 2.2vw, 30px);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1;
-  }
-  .cv-pdf-grid {
-    flex: 1;
+  .cv-am-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr) minmax(200px, 0.72fr);
-    gap: clamp(28px, 3.6vw, 56px);
-    align-items: stretch;
-  }
-  .cv-pdf-block {
-    display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 18px;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 2.15fr) minmax(190px, 0.8fr);
+    gap: clamp(24px, 3.2vw, 52px);
     align-items: start;
+    width: 100%;
   }
-  .cv-pdf-block + .cv-pdf-block {
-    margin-top: clamp(32px, 4.5vh, 52px);
-  }
-  .cv-pdf-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: #111111;
-    line-height: 1.45;
-  }
-  .cv-pdf-entry + .cv-pdf-entry {
-    margin-top: 22px;
-  }
-  .cv-pdf-entry strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #111111;
-    line-height: 1.45;
-  }
-  .cv-pdf-meta {
-    display: block;
-    font-size: 12px;
-    color: #8a8a8a;
-    margin: 2px 0 4px;
-    line-height: 1.45;
-  }
-  .cv-pdf-desc {
+  .cv-am-bio {
     font-size: 12.5px;
-    color: #111111;
     line-height: 1.55;
+    color: #111111;
     word-break: keep-all;
   }
-  .cv-pdf-ig {
-    display: block;
-    font-size: 12px;
-    color: #8a8a8a;
-    margin-top: 3px;
-  }
-  .cv-pdf-skills p {
+  .cv-am-edu {
     font-size: 12.5px;
-    line-height: 1.6;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
     color: #111111;
   }
-  .cv-pdf-skills p.sub {
+  .cv-am-skills {
+    margin-top: 22px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .cv-am-skills .main {
+    font-weight: 500;
+    color: #111111;
+  }
+  .cv-am-skills .sub {
+    font-weight: 400;
     color: #8a8a8a;
     margin-top: 2px;
   }
-  .cv-pdf-letter p {
-    font-size: 12.5px;
-    line-height: 1.72;
-    color: #111111;
-    word-break: keep-all;
-  }
-  .cv-pdf-letter p + p {
-    margin-top: 14px;
-  }
-  .cv-pdf-side {
+  .cv-am-entries {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
+    gap: 18px;
   }
-  .cv-pdf-photo {
+  .cv-am-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.32fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .cv-am-role strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #111111;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .cv-am-meta {
+    display: block;
+    font-size: 11px;
+    color: #8a8a8a;
+    margin-top: 2px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .cv-am-desc {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #111111;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .cv-am-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 4px;
+  }
+  .cv-am-link {
+    font-size: 11px;
+    color: #7c7c7c;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: #d0d0d0;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  .cv-am-link:hover {
+    color: #111111;
+    text-decoration-color: #111111;
+  }
+  .cv-am-photo-wrap {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .cv-am-photo {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    max-width: 300px;
+    aspect-ratio: 4 / 4.9;
     object-fit: cover;
+    object-position: center 10%;
     display: block;
     background: transparent;
   }
-  .cv-pdf-profile {
-    margin-top: 16px;
-    font-size: 12.5px;
-    line-height: 1.65;
+  .cv-am-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: clamp(48px, 12vh, 140px);
+  }
+  .cv-am-mark {
+    font-size: clamp(22px, 2.2vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
     color: #111111;
   }
-  .cv-pdf-profile .name {
-    font-weight: 600;
-    font-size: 13px;
-    margin-bottom: 4px;
-  }
-  .cv-pdf-profile .edu {
-    margin-top: 14px;
-    color: #222222;
-  }
-  .cv-pdf-contact {
+  .cv-am-email {
     font-size: 12.5px;
-    line-height: 1.6;
+    line-height: 1.4;
     color: #111111;
-    padding-top: 20px;
+    text-decoration: none;
   }
-  .cv-pdf-contact a:hover {
+  .cv-am-email:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  @media (max-width: 900px) {
-    .cv-pdf-grid {
+  @media (max-width: 960px) {
+    .cv-am-grid {
       grid-template-columns: 1fr;
-      gap: 36px;
+      gap: 32px;
     }
-    .cv-pdf-side {
+    .cv-am-photo-wrap {
       order: -1;
+      justify-content: flex-start;
     }
-    .cv-pdf-photo {
-      max-width: 240px;
+    .cv-am-photo {
+      max-width: 210px;
+      aspect-ratio: 4 / 4.8;
     }
-    .cv-pdf-block {
+    .cv-am-row {
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 4px;
+    }
+    .cv-am-entries {
+      gap: 22px;
+    }
+    .cv-am-foot {
+      padding-top: 48px;
     }
   }
   .detail-layout {
@@ -2101,100 +2121,100 @@ function openDetail(id, subTab = "overview") {
     const cvShell = $("#cvPdfShell");
     if (cvShell) {
       cvShell.innerHTML = `
-        <div class="cv-pdf-head">
-          <button type="button" class="back-arrow-btn" id="cvBackBtn" aria-label="뒤로가기">←</button>
-          <div class="cv-pdf-title">CV</div>
-        </div>
-        <div class="cv-pdf-grid">
-          <div class="cv-pdf-col">
-            <div class="cv-pdf-block">
-              <div class="cv-pdf-label">Experience</div>
-              <div>
-                <div class="cv-pdf-entry">
+        <div>
+          <div class="cv-pdf-head">
+            <button type="button" class="back-arrow-btn" id="cvBackBtn" aria-label="뒤로가기">←</button>
+          </div>
+          <div class="cv-am-grid">
+            <div class="cv-am-bio">
+              <div class="cv-am-edu">국민대학교 공간디자인학과<br />2021. 03 - 2027. 02 (졸업 예정)</div>
+              <div class="cv-am-skills">
+                <p class="main">Main Skills | Sketchup, Adobe Illustrator, Enscape, Figma</p>
+                <p class="sub">Sub Skills | AutoCAD, Blender, 3ds MAX, Photoshop, Indesign</p>
+              </div>
+            </div>
+
+            <div class="cv-am-entries">
+              <div class="cv-am-row">
+                <div class="cv-am-role">
                   <strong>Design studio PPM | 인턴</strong>
-                  <span class="cv-pdf-meta">2025.07 - 2025.12 (6개월)</span>
-                  <p class="cv-pdf-desc">현장 기사, 자재 발주, 디자인 및 제작, 도면/모델링 수정</p>
+                  <span class="cv-am-meta">2025.07 - 2025. 12 (6개월)</span>
                 </div>
-                <div class="cv-pdf-entry">
-                  <strong>국민대학교 상상공방 | 관리자</strong>
-                  <span class="cv-pdf-meta">2024.09 - 2025.02 (6개월)</span>
-                  <p class="cv-pdf-desc">목공 장비 및 CNC, 레이저커팅기 기기 관리, 사용 보조</p>
+                <div>
+                  <p class="cv-am-desc">현장 기사, 디자인 및 제작, 자재 발주, 도면 모델링 수정</p>
                 </div>
-                <div class="cv-pdf-entry">
+              </div>
+
+              <div class="cv-am-row">
+                <div class="cv-am-role">
                   <strong>국민대학교 공간디자인 학회 | 회장</strong>
-                  <span class="cv-pdf-meta">2024.03 - 2025.02 (12개월)</span>
-                  <p class="cv-pdf-desc">디자인 포럼 등 행사 기획/진행, 아카이빙 및 도록 제작</p>
-                  <span class="cv-pdf-ig">Ig @ksd_step</span>
+                  <span class="cv-am-meta">2024.03 - 2025. 02 (12개월)</span>
                 </div>
-                <div class="cv-pdf-entry">
+                <div>
+                  <p class="cv-am-desc">디자인 포럼 등 행사 기획/진행, 아카이빙 및 도록 제작</p>
+                  <div class="cv-am-links">
+                    <a class="cv-am-link" href="https://www.instagram.com/ksd_step/" target="_blank" rel="noopener noreferrer">Ig @ksd_step</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cv-am-row">
+                <div class="cv-am-role">
+                  <strong>국민대학교 상상공방 | 관리자</strong>
+                  <span class="cv-am-meta">2024.09 - 2025. 02 (6개월)</span>
+                </div>
+                <div>
+                  <p class="cv-am-desc">목공 장비 및 CNC, 레이저커팅기 기기 관리, 사용 보조</p>
+                </div>
+              </div>
+
+              <div class="cv-am-row">
+                <div class="cv-am-role">
                   <strong>국립현대미술관 서울 | 전시 스탭</strong>
-                  <span class="cv-pdf-meta">2023.08 (1개월)</span>
-                  <p class="cv-pdf-desc">«전자적 숲; 소진된 인간» 후니다킴 작가의 &lt;뉴타입 몸을 위한 명상 기구&gt; 체험 프로그램 진행</p>
+                  <span class="cv-am-meta">2023.08 (1개월)</span>
                 </div>
-                <div class="cv-pdf-entry">
+                <div>
+                  <p class="cv-am-desc">«전자적 숲; 소진된 인간» 후니다킴 작가의 &lt;뉴타입 몸을 위한 명상 기구&gt; 체험 프로그램 진행</p>
+                </div>
+              </div>
+
+              <div class="cv-am-row">
+                <div class="cv-am-role">
                   <strong>테이블오브컨텐츠 | 인턴</strong>
-                  <span class="cv-pdf-meta">2023.02 - 2023.05 (4개월)</span>
-                  <p class="cv-pdf-desc">제품 (tea) 관련 컨텐츠 SNS 포스트 (기획 및 촬영)</p>
-                  <span class="cv-pdf-ig">Ig @tableofcontents.co.kr</span>
+                  <span class="cv-am-meta">2023.02 - 2023.05 (4개월)</span>
+                </div>
+                <div>
+                  <p class="cv-am-desc">제품 (tea) 관련 컨텐츠 SNS 포스트 (기획 및 촬영)</p>
+                  <div class="cv-am-links">
+                    <a class="cv-am-link" href="https://www.instagram.com/tableofcontents.co.kr/" target="_blank" rel="noopener noreferrer">Ig @tableofcontents.co.kr</a>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="cv-pdf-block">
-              <div class="cv-pdf-label">Exhibition</div>
-              <div>
-                <div class="cv-pdf-entry">
-                  <strong>틈새를 땋다 | 기획, 참여 작가</strong>
-                  <span class="cv-pdf-meta">2024.11.25 - 2024.11.27, 국민대학교 조형갤러리</span>
-                  <p class="cv-pdf-desc">‘그림 그리는 할망’ 제주 선흘마을의 ‘뮤지엄 선흘’ 프로젝트 결과물 전시 (팀, 2인)</p>
-                </div>
-                <div class="cv-pdf-entry">
-                  <strong>Furniture to sit on | 단체전</strong>
-                  <span class="cv-pdf-meta">2024.09.12 - 2024.09.15, 성수 뎁센드2 갤러리</span>
-                  <p class="cv-pdf-desc">‘동사를 위한 자세, 자세를 위한 가구’를 주제로 하는 가구 기획전 (팀, 2인)</p>
-                </div>
-                <div class="cv-pdf-entry">
+              <div class="cv-am-row">
+                <div class="cv-am-role">
                   <strong>도시식물 없이 살아도 괜찮을까?</strong>
-                  <span class="cv-pdf-meta">2021.09.25 - 2021.09.27, 성북 불나방</span>
-                  <p class="cv-pdf-desc">성북 청년 지원사업으로 2달간 재개발 예정 지역의 도시 식물을 기록하고 재식재하는 프로젝트 결과물 전시 (팀, 3인)</p>
+                  <span class="cv-am-meta">2021.07 - 2021.10 (2개월)</span>
+                </div>
+                <div>
+                  <p class="cv-am-desc">성북 청년 지원사업으로 재개발 예정 지역의 식물을 기록 및 재식재하고 전시 (팀, 3인)</p>
+                  <div class="cv-am-links">
+                    <a class="cv-am-link" href="https://www.instagram.com/dosi_sikmul/" target="_blank" rel="noopener noreferrer">Ig @dosi_sikmul</a>
+                    <a class="cv-am-link" href="https://brunch.co.kr/@youthzone-sb/68" target="_blank" rel="noopener noreferrer">brunch Interview</a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div class="cv-pdf-col">
-            <div class="cv-pdf-block">
-              <div class="cv-pdf-label">Skills</div>
-              <div class="cv-pdf-skills">
-                <p>(Main) Sketchup, Adobe Illustrator, Enscape, Figma</p>
-                <p class="sub">(Sub) AutoCAD, Blender, 3ds MAX, Photoshop, Indesign</p>
-              </div>
-            </div>
-
-            <div class="cv-pdf-block">
-              <div class="cv-pdf-label">C.L</div>
-              <div class="cv-pdf-letter">
-                <p>안녕하세요,<br />6년 동안 무엇을 하는 사람이 될지 치열하게 고민한 신혜원입니다.</p>
-                <p>진로를 고민하는 동안 디자인, 마케팅, 미술관, 작가 스튜디오, 인테리어 현장기사 등 다양한 업계의 생태계를 들여다보며 업계에서 호흡하는 방법을 배웠습니다.</p>
-                <p>그 결과 ‘창작자로서 고유성 가지기’, ‘흐름과 맥락 읽기’, ‘기획의도 잘 전달하기’, ‘목표의식 뾰족하게 만들기’ 이 네 가지 아젠다가 제 노트에 남았습니다. 사람과 공간, 사물의 이야기를 발견하고, 그 안의 맥락을 읽어 새로운 방식으로 전달하는 일을 하고 싶다는 생각이 들고나서야 졸업 전시를 올렸습니다.</p>
-                <p>고유성은 결과물의 스타일, 즉 껍데기가 아니라 대상을 바라보는 관점, 알맹이에서 뻗어나오는 것이라고 생각합니다. 무엇이 어떤 맥락에서 만들어지는지를 고민하며 고유한 알맹이를 가진 사람이 되고 싶습니다.</p>
-              </div>
+            <div class="cv-am-photo-wrap">
+              <img class="cv-am-photo" src="assets/portrait.jpg" alt="CV portrait" />
             </div>
           </div>
+        </div>
 
-          <div class="cv-pdf-side">
-            <div>
-              <img class="cv-pdf-photo" src="assets/portrait.jpg" alt="신혜원 Hyewon Shin" />
-              <div class="cv-pdf-profile">
-                <div class="name">신혜원 Hyewon Shin</div>
-                <div>서울특별시 성북구 Seoul, KR</div>
-                <div class="edu">국민대학교 공간디자인학과<br />2021. 03 ~ (2027. 02 졸업)</div>
-              </div>
-            </div>
-            <div class="cv-pdf-contact">
-              <a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>
-            </div>
-          </div>
+        <div class="cv-am-foot">
+          <div class="cv-am-mark">CV</div>
+          <a class="cv-am-email" href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>
         </div>
       `;
       const backBtn = $("#cvBackBtn");
