@@ -743,7 +743,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: clamp(20px, 3vw, 48px);
-    align-items: end;
+    align-items: start;
     margin-bottom: clamp(20px, 3.2vw, 44px);
   }
   .proj-ed-hero-split .proj-ed-meta-col {
@@ -1514,6 +1514,32 @@
   }
   .ribbon-item.top-align {
     align-self: start;
+  }
+  .ribbon-item.is-placeholder {
+    background: #ffffff;
+    border: 1px dashed #dcdcdc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+    color: #969696;
+    font-size: 10.5px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    cursor: pointer;
+  }
+  .ribbon-item.is-placeholder:hover {
+    border-color: #111111;
+    color: #111111;
+  }
+  .ribbon-item.is-placeholder .ph-cat {
+    font-size: 9px;
+    color: #b5b5b5;
+    margin-bottom: 3px;
+    letter-spacing: 0.02em;
   }
   .ribbon-grid:hover .ribbon-item:not(:hover) {
     opacity: 0.72;
@@ -2832,6 +2858,7 @@ function setPage(page) {
 }
 
 /* Cable Studio Inspired Floating Ribbon Gallery (12-col x 3-row Swiss band) */
+/* 12 Unique Works on First Screen (8 existing projects + 4 upcoming slots; no duplicates, no essay) */
 const RIBBON_SLOTS = [
   // Row 1 (cols 1..12)
   { id: "001", src: "assets/t01.jpg", col: 2, row: 1, cls: "" },
@@ -2840,14 +2867,14 @@ const RIBBON_SLOTS = [
   { id: "004", src: "assets/t04.jpg", col: 8, row: 1, cls: "" },
   { id: "008", src: "assets/t09.jpg", col: 10, row: 1, cls: "shape-wide" },
   // Row 2 (cols 1..12)
-  { id: "001", src: "assets/p01_06.jpg", col: 1, row: 2, cls: "m-skip" },
+  { id: "ph-print", placeholder: true, label: "판화 프로젝트", cat: "Printmaking", col: 1, row: 2, cls: "" },
   { id: "005", src: "assets/t05.jpg", col: 4, row: 2, cls: "" },
   { id: "003", src: "assets/t03.jpg", col: 6, row: 2, cls: "" },
   { id: "006", src: "assets/t06.jpg", col: 9, row: 2, cls: "" },
-  { id: "007", src: "assets/p08_04.jpg", col: 11, row: 2, cls: "shape-wide m-skip" },
+  { id: "ph-sagak", placeholder: true, label: "사각", cat: "Visual Design", col: 11, row: 2, cls: "shape-wide" },
   // Row 3 (cols 1..12)
-  { id: "002", src: "assets/p02_02.jpg", col: 5, row: 3, cls: "shape-wide top-align m-skip" },
-  { id: "011", src: "assets/spin.jpg", col: 10, row: 3, cls: "top-align" }
+  { id: "ph-sup", placeholder: true, label: "숲", cat: "Visual Design", col: 5, row: 3, cls: "shape-wide top-align" },
+  { id: "ph-spiralis", placeholder: true, label: "스피랄리스 타이포", cat: "Visual Design", col: 10, row: 3, cls: "top-align" }
 ];
 
 function buildRibbonGallery() {
@@ -2857,14 +2884,33 @@ function buildRibbonGallery() {
   const defaultCap = "Seoul, KR";
   grid.innerHTML = "";
   RIBBON_SLOTS.forEach((slot) => {
-    const it = ITEMS.find((x) => x.id === slot.id);
-    if (!it) return;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `ribbon-item ${slot.cls}`.trim();
-    btn.dataset.id = slot.id;
     btn.style.gridColumn = String(slot.col);
     btn.style.gridRow = String(slot.row);
+    btn.dataset.id = slot.id;
+
+    if (slot.placeholder) {
+      btn.className = `ribbon-item is-placeholder ${slot.cls}`.trim();
+      btn.setAttribute("aria-label", `${slot.cat} — ${slot.label} (업로드 예정)`);
+      btn.innerHTML = `<span class="ph-cat">${slot.cat}</span><span>${slot.label}</span>`;
+      btn.addEventListener("mouseenter", () => {
+        if (cap) cap.textContent = `${slot.label} · ${slot.cat} (업로드 예정)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        if (cap) cap.textContent = defaultCap;
+      });
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (cap) cap.textContent = `${slot.label} — 업로드 예정`;
+      });
+      grid.appendChild(btn);
+      return;
+    }
+
+    const it = ITEMS.find((x) => x.id === slot.id);
+    if (!it) return;
+    btn.className = `ribbon-item ${slot.cls}`.trim();
     btn.setAttribute("aria-label", `${it.id} ${it.title}`);
     btn.innerHTML = `<img src="${slot.src}" alt="${it.title}" loading="eager" />`;
     btn.addEventListener("mouseenter", () => {
@@ -2924,7 +2970,13 @@ const CAPABILITIES = [
   { label: "Exhibition Planning", ids: ["002", "004"] },            // 해충 위령제, 졸업전시 모듈
   { label: "Brand Identity", ids: ["001"] },                        // 바이딜러
   { label: "Strategy & Research", ids: ["009"] },                   // 바이딜러 전략 분석 (추후 PDF + 001 바로가기)
-  { label: "Editorial & Research", ids: ["005"] }                   // 마주 앉다
+  { label: "Editorial & Research", ids: ["005"] },                  // 마주 앉다
+  { label: "Printmaking", items: [{ no: "—", title: "판화 프로젝트", year: "예정" }] },
+  { label: "Visual Design", items: [
+    { no: "—", title: "사각", year: "예정" },
+    { no: "—", title: "숲", year: "예정" },
+    { no: "—", title: "스피랄리스 타이포", year: "예정" }
+  ]}
 ];
 
 function buildInfoCapabilities() {
@@ -2935,33 +2987,42 @@ function buildInfoCapabilities() {
   const wrap = document.createElement("div");
   wrap.className = "info-cat-index";
   CAPABILITIES.forEach((cap) => {
+    const count = cap.ids ? cap.ids.length : (cap.items ? cap.items.length : 0);
     const group = document.createElement("div");
     group.className = "info-cat-group";
-    group.innerHTML = `<div class="info-cat-head"><strong>${cap.label}</strong><span>(${cap.ids.length})</span></div>`;
+    group.innerHTML = `<div class="info-cat-head"><strong>${cap.label}</strong><span>(${count})</span></div>`;
     const ul = document.createElement("ul");
     ul.className = "info-cat-list";
-    cap.ids.forEach((pid) => {
-      const it = ITEMS.find((x) => x.id === pid);
-      if (!it) return;
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "info-cat-btn";
-      btn.innerHTML = `<span class="p-no">${it.id}</span><span class="p-name">${it.title}</span><span class="p-yr">${it.year}</span>`;
-      btn.addEventListener("mouseenter", () => {
-        if (preview && previewImg && it.thumb) {
-          previewImg.src = it.thumb;
-          previewImg.alt = it.title;
-          preview.classList.add("show");
-        }
+    if (cap.items) {
+      cap.items.forEach((ph) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<div class="info-cat-btn" style="cursor:default;color:#888888;"><span class="p-no">${ph.no}</span><span class="p-name">${ph.title}</span><span class="p-yr">${ph.year}</span></div>`;
+        ul.appendChild(li);
       });
-      btn.addEventListener("mouseleave", () => {
-        if (preview) preview.classList.remove("show");
+    } else {
+      cap.ids.forEach((pid) => {
+        const it = ITEMS.find((x) => x.id === pid);
+        if (!it) return;
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "info-cat-btn";
+        btn.innerHTML = `<span class="p-no">${it.id}</span><span class="p-name">${it.title}</span><span class="p-yr">${it.year}</span>`;
+        btn.addEventListener("mouseenter", () => {
+          if (preview && previewImg && it.thumb) {
+            previewImg.src = it.thumb;
+            previewImg.alt = it.title;
+            preview.classList.add("show");
+          }
+        });
+        btn.addEventListener("mouseleave", () => {
+          if (preview) preview.classList.remove("show");
+        });
+        btn.addEventListener("click", () => openDetail(it.id));
+        li.appendChild(btn);
+        ul.appendChild(li);
       });
-      btn.addEventListener("click", () => openDetail(it.id));
-      li.appendChild(btn);
-      ul.appendChild(li);
-    });
+    }
     group.appendChild(ul);
     wrap.appendChild(group);
   });
