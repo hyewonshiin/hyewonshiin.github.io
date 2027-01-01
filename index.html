@@ -446,28 +446,34 @@
   }
   .cv-am-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 2.15fr) minmax(190px, 0.8fr);
-    gap: clamp(24px, 3.2vw, 52px);
+    grid-template-columns: minmax(326px, 1fr) minmax(0, 560px) minmax(180px, 0.72fr);
+    gap: clamp(28px, 3.6vw, 64px);
     align-items: start;
     width: 100%;
   }
   .cv-am-bio {
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.55;
     color: #111111;
     word-break: keep-all;
   }
   .cv-am-edu {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.55;
     letter-spacing: -0.01em;
     color: #111111;
   }
   .cv-am-skills {
-    margin-top: 22px;
-    font-size: 12px;
+    margin-top: 20px;
+    font-size: 11.5px;
     line-height: 1.65;
+  }
+  .cv-am-skills p {
+    white-space: nowrap;
+  }
+  .cv-am-skills .nowrap {
+    white-space: nowrap;
   }
   .cv-am-skills .main {
     font-weight: 500;
@@ -481,19 +487,22 @@
   .cv-am-entries {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
+    justify-self: center;
+    width: 100%;
+    max-width: 560px;
   }
   .cv-am-row {
     display: grid;
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.32fr);
-    gap: 18px;
+    grid-template-columns: 194px minmax(0, 1fr);
+    column-gap: 16px;
     align-items: start;
   }
   .cv-am-role strong {
     display: block;
     font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: #111111;
     line-height: 1.45;
     word-break: keep-all;
@@ -537,7 +546,7 @@
   }
   .cv-am-photo {
     width: 100%;
-    max-width: 300px;
+    max-width: 290px;
     aspect-ratio: 4 / 4.9;
     object-fit: cover;
     object-position: center 10%;
@@ -569,10 +578,17 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1240px) {
     .cv-am-grid {
       grid-template-columns: 1fr;
       gap: 32px;
+    }
+    .cv-am-skills p {
+      white-space: normal;
+    }
+    .cv-am-entries {
+      justify-self: start;
+      max-width: 600px;
     }
     .cv-am-photo-wrap {
       order: -1;
@@ -582,15 +598,17 @@
       max-width: 210px;
       aspect-ratio: 4 / 4.8;
     }
+    .cv-am-foot {
+      padding-top: 48px;
+    }
+  }
+  @media (max-width: 640px) {
     .cv-am-row {
       grid-template-columns: 1fr;
       gap: 4px;
     }
     .cv-am-entries {
-      gap: 22px;
-    }
-    .cv-am-foot {
-      padding-top: 48px;
+      gap: 24px;
     }
   }
   .detail-layout {
@@ -2129,8 +2147,8 @@ function openDetail(id, subTab = "overview") {
             <div class="cv-am-bio">
               <div class="cv-am-edu">국민대학교 공간디자인학과<br />2021. 03 - 2027. 02 (졸업 예정)</div>
               <div class="cv-am-skills">
-                <p class="main">Main Skills | Sketchup, Adobe Illustrator, Enscape, Figma</p>
-                <p class="sub">Sub Skills | AutoCAD, Blender, 3ds MAX, Photoshop, Indesign</p>
+                <p class="main"><span class="nowrap">Main Skills | Sketchup, Adobe Illustrator,</span> <span class="nowrap">Enscape, Figma</span></p>
+                <p class="sub"><span class="nowrap">Sub Skills | AutoCAD, Blender,</span> <span class="nowrap">3ds MAX, Photoshop, Indesign</span></p>
               </div>
             </div>
 
