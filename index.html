@@ -446,7 +446,7 @@
   }
   .cv-am-grid {
     display: grid;
-    grid-template-columns: minmax(326px, 1fr) minmax(0, 560px) minmax(180px, 0.72fr);
+    grid-template-columns: minmax(326px, 1fr) minmax(0, 540px) minmax(180px, 0.72fr);
     gap: clamp(28px, 3.6vw, 64px);
     align-items: start;
     width: 100%;
@@ -490,13 +490,18 @@
     gap: 20px;
     justify-self: center;
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
   }
   .cv-am-row {
     display: grid;
-    grid-template-columns: 194px minmax(0, 1fr);
+    grid-template-columns: 194px 330px;
     column-gap: 16px;
     align-items: start;
+  }
+  .cv-am-desc-wrap {
+    width: 100%;
+    max-width: 330px;
+    min-width: 0;
   }
   .cv-am-role strong {
     display: block;
@@ -516,11 +521,15 @@
     font-variant-numeric: tabular-nums;
   }
   .cv-am-desc {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 400;
     color: #111111;
-    line-height: 1.5;
-    word-break: keep-all;
+    line-height: 1.55;
+    width: 100%;
+    text-align: justify;
+    text-align-last: left;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
   .cv-am-links {
     display: flex;
@@ -578,7 +587,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  @media (max-width: 1240px) {
+  @media (max-width: 1260px) {
     .cv-am-grid {
       grid-template-columns: 1fr;
       gap: 32px;
@@ -588,7 +597,7 @@
     }
     .cv-am-entries {
       justify-self: start;
-      max-width: 600px;
+      max-width: 540px;
     }
     .cv-am-photo-wrap {
       order: -1;
@@ -607,8 +616,324 @@
       grid-template-columns: 1fr;
       gap: 4px;
     }
+    .cv-am-desc-wrap {
+      max-width: 100%;
+    }
     .cv-am-entries {
       gap: 24px;
+    }
+  }
+
+  /* ───────── Swiss Editorial Project Detail (Refs: Studio Patina · Creative Studio · gr-os · Template.Systems) ───────── */
+  .detail-overlay .detail-layout {
+    display: block;
+    min-height: 100vh;
+    background: #ffffff;
+  }
+  .proj-ed {
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: max(18px, env(safe-area-inset-top)) clamp(18px, 2.8vw, 44px) max(32px, env(safe-area-inset-bottom));
+    color: #111111;
+    background: #ffffff;
+  }
+  .proj-ed-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ededed;
+    font-size: 12px;
+    letter-spacing: -0.005em;
+  }
+  .proj-ed-top-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .proj-ed-id {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #111111;
+    white-space: nowrap;
+  }
+  .proj-ed-title-sm {
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .proj-ed-cat-sm {
+    color: #777777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .proj-ed-top-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #777777;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .proj-ed-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 18px clamp(24px, 3.2vw, 56px);
+    align-items: end;
+    padding: clamp(28px, 5vh, 56px) 0 clamp(24px, 4vh, 44px);
+  }
+  .proj-ed-lead-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .proj-ed-h1 {
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: #111111;
+  }
+  .proj-ed-sub {
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+    color: #6e6e6e;
+    line-height: 1.4;
+  }
+  .proj-ed-lead-text {
+    font-size: clamp(14px, 1.35vw, 18px);
+    font-weight: 400;
+    line-height: 1.58;
+    letter-spacing: -0.015em;
+    color: #111111;
+    word-break: keep-all;
+    max-width: 56ch;
+  }
+  .proj-ed-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .proj-ed-tab {
+    font-size: 12px;
+    color: #888888;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .proj-ed-tab:hover { color: #111111; }
+  .proj-ed-tab.active {
+    color: #111111;
+    font-weight: 600;
+    border-bottom-color: #111111;
+  }
+  /* gr-os inspired hero split for portrait covers */
+  .proj-ed-hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 48px);
+    align-items: end;
+    margin-bottom: clamp(20px, 3.2vw, 44px);
+  }
+  .proj-ed-hero-split .proj-ed-meta-col {
+    padding-bottom: 4px;
+  }
+  .proj-ed-strip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 20px;
+    padding: 10px 0 14px;
+    border-top: 1px solid #ededed;
+    font-size: 11.5px;
+    color: #666666;
+    margin-top: 10px;
+  }
+  .proj-ed-strip strong { color: #111111; font-weight: 500; }
+  .proj-ed-strip .s-right { text-align: right; font-variant-numeric: tabular-nums; }
+  .proj-ed-spec-table {
+    width: 100%;
+    border-top: 1px solid #e6e6e6;
+  }
+  .proj-ed-spec-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #efefef;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .proj-ed-spec-k { color: #888888; }
+  .proj-ed-spec-v { color: #111111; word-break: keep-all; }
+  .proj-ed-spec-v a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .proj-ed-plates {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 2.2vw, 32px);
+  }
+  .proj-ed-row-full {
+    width: 100%;
+  }
+  .proj-ed-row-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 22px);
+    align-items: start;
+  }
+  .proj-ed-row-pair.ratio-4-5 {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.13fr);
+    align-items: stretch;
+  }
+  .proj-ed-row-pair.ratio-6-7 {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.67fr);
+    align-items: stretch;
+  }
+  .proj-ed-plate {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+    background: #fafafa;
+    overflow: hidden;
+  }
+  .proj-ed-plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .proj-ed-row-pair.ratio-4-5 .proj-ed-plate img,
+  .proj-ed-row-pair.ratio-6-7 .proj-ed-plate img {
+    height: 100%;
+  }
+  .proj-ed-cap {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #888888;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .proj-ed-bb-bridge {
+    margin-top: clamp(20px, 3vw, 40px);
+    border-top: 1px solid #111111;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 18px 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: #111111;
+    transition: opacity 0.15s ease;
+  }
+  .proj-ed-bb-bridge:hover { opacity: 0.55; }
+  .proj-ed-bb-bridge .sub { color: #777777; font-weight: 400; font-size: 12px; }
+  .proj-ed-foot-spec {
+    margin-top: clamp(32px, 5vh, 64px);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 20px clamp(24px, 3.2vw, 56px);
+    align-items: start;
+  }
+  .proj-ed-foot-spec-note {
+    font-size: 12px;
+    color: #777777;
+    line-height: 1.6;
+  }
+  .proj-ed-foot-nav {
+    margin-top: clamp(40px, 7vh, 80px);
+    padding-top: 16px;
+    border-top: 1px solid #ededed;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #555555;
+  }
+  .proj-ed-foot-nav button {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s ease;
+  }
+  .proj-ed-foot-nav button:hover { color: #111111; text-decoration: underline; text-underline-offset: 3px; }
+  .proj-ed-foot-nav .fn-left { justify-self: start; }
+  .proj-ed-foot-nav .fn-mid { justify-self: center; font-variant-numeric: tabular-nums; color: #888888; }
+  .proj-ed-foot-nav .fn-right { justify-self: end; }
+  .proj-ed-pending {
+    border-top: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+    padding: clamp(36px, 6vh, 64px) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .proj-ed-essay {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px clamp(24px, 3.6vw, 60px);
+    align-items: start;
+    padding-top: 12px;
+  }
+  .proj-ed-essay img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .proj-ed-essay-body h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  .proj-ed-essay-body p {
+    font-size: 13.5px;
+    line-height: 1.82;
+    color: #222222;
+    word-break: keep-all;
+    max-width: 58ch;
+  }
+  .proj-ed-essay-body p + p { margin-top: 14px; }
+  @media (max-width: 820px) {
+    .proj-ed-top {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .proj-ed-cat-sm { display: none; }
+    .proj-ed-lead,
+    .proj-ed-hero-split,
+    .proj-ed-foot-spec,
+    .proj-ed-essay {
+      grid-template-columns: 1fr;
+    }
+    .proj-ed-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+    .proj-ed-strip .s-right { text-align: left; }
+    .proj-ed-row-pair,
+    .proj-ed-row-pair.ratio-4-5,
+    .proj-ed-row-pair.ratio-6-7 {
+      grid-template-columns: 1fr;
+    }
+    .proj-ed-row-pair.ratio-4-5 .proj-ed-plate img,
+    .proj-ed-row-pair.ratio-6-7 .proj-ed-plate img {
+      height: auto;
     }
   }
   .detail-layout {
@@ -1296,7 +1621,7 @@
     border-color: var(--ink);
   }
 
-  /* Full-screen Info Landing (100dvh white Swiss editorial grid) */
+  /* Full-screen Info Landing (Page 2: Concise Bio + Full CV link + Categorized Project Index) */
   .info-landing {
     min-height: 100vh;
     min-height: 100dvh;
@@ -1306,21 +1631,126 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: calc(max(14px, env(safe-area-inset-top)) + 60px) clamp(16px, 2.2vw, 28px) max(16px, env(safe-area-inset-bottom));
+    padding: calc(max(14px, env(safe-area-inset-top)) + 64px) clamp(18px, 2.8vw, 44px) max(20px, env(safe-area-inset-bottom));
   }
   .info-grid {
     width: 100%;
-    margin: auto 0;
-    padding: clamp(12px, 3vh, 40px) 0;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(16px, 4vh, 48px) 0;
     display: flex;
     flex-direction: column;
-    gap: clamp(22px, 3.6vh, 38px);
+    gap: clamp(32px, 5.5vh, 60px);
   }
   .info-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: minmax(120px, 0.42fr) minmax(0, 1.58fr);
+    gap: 16px clamp(20px, 3vw, 48px);
     align-items: start;
+  }
+  .info-bio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 14px;
+    font-size: 12.5px;
+  }
+  .info-bio-actions button,
+  .info-bio-actions a {
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #cccccc;
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    transition: text-decoration-color 0.15s ease, opacity 0.15s ease;
+  }
+  .info-bio-actions button:hover,
+  .info-bio-actions a:hover {
+    text-decoration-color: #111111;
+  }
+  .info-cat-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3.2vw, 40px) clamp(24px, 3.6vw, 56px);
+  }
+  .info-cat-group {
+    border-top: 1px solid #ececec;
+    padding-top: 10px;
+  }
+  .info-cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11.5px;
+    color: #777777;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .info-cat-head strong {
+    color: #111111;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .info-cat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .info-cat-btn {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: baseline;
+    text-align: left;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #111111;
+    min-height: 26px;
+    padding: 2px 0;
+    transition: opacity 0.15s ease;
+  }
+  .info-cat-btn:hover { opacity: 0.48; }
+  .info-cat-btn .p-no,
+  .info-cat-btn .p-yr {
+    color: #888888;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .info-cat-btn .p-name {
+    word-break: keep-all;
+  }
+  .info-thumb-preview {
+    position: fixed;
+    right: clamp(20px, 3vw, 44px);
+    bottom: clamp(54px, 8vh, 80px);
+    width: min(210px, 22vw);
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    z-index: 45;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    background: #fafafa;
+    overflow: hidden;
+  }
+  .info-thumb-preview.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .info-thumb-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @media (max-width: 820px) {
+    .info-cat-index { grid-template-columns: 1fr; }
+    .info-thumb-preview { display: none; }
   }
   .info-label {
     font-size: 12.5px;
@@ -1441,16 +1871,16 @@
 </head>
 <body class="mode-gallery">
 
-  <!-- Shared Top Navigation (Cable Studio Gallery + Isaac Powell radio dots) -->
+  <!-- Shared Top Navigation (Strictly 3 Pages: Gallery · Info · CV) -->
   <header class="topbar radio-topbar">
     <div class="brand-group">
       <button id="homeBtn" class="brand-btn" type="button">Hyewon Shin</button>
-      <button id="menuBtn" class="menu-subtle" type="button" aria-expanded="false">Filter / Menu</button>
+      <button id="menuBtn" class="menu-subtle" type="button" aria-expanded="false" hidden>Filter / Menu</button>
     </div>
     <nav class="radio-nav" aria-label="Primary view">
-      <button id="navProjectsBtn" class="radio-btn" type="button" data-page="projects">Projects</button>
-      <button id="navIndexBtn" class="radio-btn" type="button" data-page="index">Index</button>
+      <button id="navProjectsBtn" class="radio-btn active" type="button" data-page="gallery">Work</button>
       <button id="navInfoBtn" class="radio-btn" type="button" data-page="info">Info</button>
+      <button id="navIndexBtn" class="radio-btn" type="button" data-page="cv">CV</button>
     </nav>
   </header>
 
@@ -1471,58 +1901,33 @@
     </footer>
   </main>
 
-  <!-- Full-Viewport Swiss Editorial Info Landing (Revealed on blank click or Info dot) -->
-  <main id="infoLanding" class="info-landing" aria-label="Hyewon Shin profile and overview">
+  <!-- Page 2: Minimal Info Landing (Bio + CV link + Categorized Project Index, no CV duplication) -->
+  <main id="infoLanding" class="info-landing" aria-label="Hyewon Shin bio and project index">
     <div class="info-grid">
       <div class="info-row">
         <div class="info-label">Bio</div>
         <div class="info-value">
-          <p>결과물의 형태가 만들어지기까지의 맥락과 이야기에 관심이 많습니다. 하나의 질문에서 출발해 대상을 바라보는 관점을 만들고, 그 안의 맥락을 조사하며, 하나의 내러티브로 정리해 적합한 매체로 전달합니다. <button id="infoReadCvBtn" type="button" style="text-decoration:underline;text-underline-offset:3px;color:#555;">Full CV</button></p>
+          <p>결과물의 형태가 만들어지기까지의 맥락과 이야기에 관심이 많습니다. 하나의 질문에서 출발해 대상을 바라보는 관점을 만들고, 그 안의 맥락을 조사하며, 하나의 내러티브로 정리해 적합한 매체로 전달합니다.</p>
+          <div class="info-bio-actions">
+            <button id="infoReadCvBtn" type="button">CV 자세히 보기 →</button>
+            <button id="infoStatementBtn" type="button">Statement</button>
+            <a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>
+          </div>
         </div>
       </div>
 
       <div class="info-row">
-        <div class="info-label">Capabilities</div>
+        <div class="info-label">Index</div>
         <div class="info-value" id="infoCapabilities"></div>
       </div>
-
-      <div class="info-row">
-        <div class="info-label">Experience</div>
-        <div class="info-value">
-          <ul class="info-list">
-            <li class="info-list-row"><span>Design studio PPM · Intern</span><span class="meta-num">2025</span></li>
-            <li class="info-list-row"><span>Kookmin Univ. Sangsang Lab · Manager</span><span class="meta-num">2024–25</span></li>
-            <li class="info-list-row"><span>Kookmin Spatial Design Society · President</span><span class="meta-num">2024–25</span></li>
-            <li class="info-list-row"><span>MMCA Seoul · Exhibition Staff</span><span class="meta-num">2023</span></li>
-            <li class="info-list-row"><span>Table of Contents · Intern</span><span class="meta-num">2023</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="info-row">
-        <div class="info-label">Exhibitions</div>
-        <div class="info-value">
-          <ul class="info-list">
-            <li class="info-list-row"><span>틈새를 땋다 · Kookmin Univ. Gallery</span><span class="meta-num">2024</span></li>
-            <li class="info-list-row"><span>Furniture to sit on · Depsend2 Gallery</span><span class="meta-num">2024</span></li>
-            <li class="info-list-row"><span>도시식물 없이 살아도 괜찮을까?</span><span class="meta-num">2021</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="info-row">
-        <div class="info-label">Education</div>
-        <div class="info-value">
-          <div class="info-list-row"><span>Kookmin University · Spatial Design</span><span class="meta-num">2021 — 2027.02</span></div>
-        </div>
-      </div>
     </div>
+
+    <div id="infoThumbPreview" class="info-thumb-preview" aria-hidden="true"><img alt="" /></div>
 
     <footer class="info-bottom">
       <div class="b-left">Seoul, KR</div>
       <div class="b-clock">Context to Framework.</div>
       <div class="b-right">
-        <button id="infoStatementBtn" type="button">Statement</button>
         <button id="infoCvBtn" type="button">CV</button>
         <a href="mailto:hyewonshiin@gmail.com">Email</a>
       </div>
@@ -1585,21 +1990,10 @@
     </div>
   </aside>
 
-  <!-- 3-Column Klikkenthéke Detail Overlay -->
+  <!-- Project Detail & CV Overlay -->
   <div id="detailOverlay" class="detail-overlay" aria-hidden="true" role="dialog" aria-label="Project detail">
     <div id="cvPdfShell" class="cv-pdf-shell" aria-label="Curriculum Vitae"></div>
-    <div class="detail-layout">
-      <div class="detail-left">
-        <button id="detailEsc" class="detail-esc back-arrow-btn" type="button" aria-label="뒤로가기">←</button>
-        <div id="detailNum" class="detail-num">001</div>
-        <div class="detail-nav-btns">
-          <button id="prevProjBtn" type="button">← Prev</button>
-          <button id="nextProjBtn" type="button">Next →</button>
-        </div>
-      </div>
-      <div id="detailCenter" class="detail-center"></div>
-      <div id="detailRight" class="detail-right"></div>
-    </div>
+    <div id="projEditorial" class="detail-layout"></div>
   </div>
 
   <!-- Fullscreen Slide Lightbox -->
@@ -2013,7 +2407,57 @@ function closeMenu() {
 }
 
 function specRow(label, valueHtml) {
-  return `<div class="spec-k">${label}</div><div class="spec-v">${valueHtml}</div>`;
+  return `<div class="proj-ed-spec-row"><div class="proj-ed-spec-k">${label}</div><div class="proj-ed-spec-v">${valueHtml}</div></div>`;
+}
+
+function buildPlateHtml(src, alt, idx, total, capText, eager = false) {
+  return `<div>
+    <button type="button" class="proj-ed-plate" data-idx="${idx}" aria-label="${alt} enlarge">
+      <img src="${src}" alt="${alt}" loading="${eager ? "eager" : "lazy"}" />
+    </button>
+    <div class="proj-ed-cap"><span>${capText}</span><span>${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span></div>
+  </div>`;
+}
+
+function buildProjectPlatesLayout(it) {
+  const s = it.slides;
+  const total = s.length;
+  // Curated editorial rhythm for 001 bye, dealer based on real aspect ratios
+  if (it.id === "001" && total === 10) {
+    return `
+      <div class="proj-ed-row-full">${buildPlateHtml(s[1], `${it.title} — plate 2`, 1, total, "Overview Spread", true)}</div>
+      <div class="proj-ed-row-pair ratio-4-5">
+        ${buildPlateHtml(s[2], `${it.title} — plate 3`, 2, total, "Concept & Material")}
+        ${buildPlateHtml(s[3], `${it.title} — plate 4`, 3, total, "Spatial Study")}
+      </div>
+      <div class="proj-ed-row-pair ratio-6-7">
+        ${buildPlateHtml(s[4], `${it.title} — plate 5`, 4, total, "Vertical Plate")}
+        ${buildPlateHtml(s[5], `${it.title} — plate 6`, 5, total, "Vertical Plate")}
+      </div>
+      <div class="proj-ed-row-full">${buildPlateHtml(s[6], `${it.title} — plate 7`, 6, total, "Perspective")}</div>
+      <div class="proj-ed-row-full">${buildPlateHtml(s[7], `${it.title} — plate 8`, 7, total, "Panorama")}</div>
+      <div class="proj-ed-row-full">${buildPlateHtml(s[8], `${it.title} — plate 9`, 8, total, "Identity & Detail")}</div>
+      <div class="proj-ed-row-full">${buildPlateHtml(s[9], `${it.title} — plate 10`, 9, total, "Closing Strip")}</div>
+    `;
+  }
+  // Auto Swiss rhythm for landscape projects (002~008): plates[0] is hero, rest pair up cleanly
+  const rest = s.slice(1);
+  const rows = [];
+  for (let i = 0; i < rest.length; i += 2) {
+    const aIdx = i + 1;
+    if (i + 1 < rest.length) {
+      const bIdx = i + 2;
+      rows.push(`<div class="proj-ed-row-pair">
+        ${buildPlateHtml(rest[i], `${it.title} — plate ${aIdx + 1}`, aIdx, total, it.title, i < 2)}
+        ${buildPlateHtml(rest[i + 1], `${it.title} — plate ${bIdx + 1}`, bIdx, total, it.title, i < 2)}
+      </div>`);
+    } else {
+      rows.push(`<div class="proj-ed-row-full">
+        ${buildPlateHtml(rest[i], `${it.title} — plate ${aIdx + 1}`, aIdx, total, it.title)}
+      </div>`);
+    }
+  }
+  return rows.join("");
 }
 
 function openDetail(id, subTab = "overview") {
@@ -2021,29 +2465,46 @@ function openDetail(id, subTab = "overview") {
   if (!it) return;
   currentDetailId = id;
   currentSubTab = (subTab === "bx" && it.brandbook) ? "bx" : "overview";
-  $("#detailNum").textContent = it.id;
 
-  const center = $("#detailCenter");
-  const right = $("#detailRight");
-  detailOverlay.classList.toggle("is-cv", it.kind === "cv");
+  const ed = $("#projEditorial");
+  const isCV = it.kind === "cv";
+  detailOverlay.classList.toggle("is-cv", isCV);
+
+  // Sync topbar radio state while viewing CV page
+  if (isCV) {
+    $("#navProjectsBtn").classList.remove("active");
+    $("#navInfoBtn").classList.remove("active");
+    $("#navIndexBtn").classList.add("active");
+  }
 
   if (it.kind === "project") {
     const hasBB = Boolean(it.brandbook);
+    const list = publicItems().filter((x) => x.kind === "project");
+    const pos = list.findIndex((x) => x.id === it.id);
+    const prevIt = pos >= 0 ? list[(pos - 1 + list.length) % list.length] : null;
+    const nextIt = pos >= 0 ? list[(pos + 1) % list.length] : null;
+
     const tabsHtml = hasBB ? `
-      <div class="section-tabs" role="tablist">
-        <button type="button" data-subtab="overview" class="${currentSubTab === "overview" ? "active" : ""}">Overview (${it.slides.length})</button>
-        <button type="button" data-subtab="bx" class="${currentSubTab === "bx" ? "active" : ""}">BX · Brand Book (${it.brandbook.totalPages}p)</button>
+      <div class="proj-ed-tabs" role="tablist">
+        <button type="button" data-subtab="overview" class="proj-ed-tab${currentSubTab === "overview" ? " active" : ""}">Overview (${it.slides.length})</button>
+        <button type="button" data-subtab="bx" class="proj-ed-tab${currentSubTab === "bx" ? " active" : ""}">BX · Brand Book (${it.brandbook.totalPages}p)</button>
       </div>` : "";
 
+    const specHtml = `<div class="proj-ed-spec-table">
+      ${specRow("Category", it.category.join(", "))}
+      ${specRow("Period", it.period)}
+      ${specRow("Role", it.roles.join(", "))}
+      ${specRow("Type", it.type)}
+      ${specRow("Location", it.location)}
+      ${specRow("Tools", it.tools.join(", "))}
+      ${hasBB ? specRow("Brand Book", `<button type="button" class="spec-action" data-subtab="${currentSubTab === "bx" ? "overview" : "bx"}">${currentSubTab === "bx" ? "← Overview 보기" : `${it.brandbook.totalPages}p · 6 Chapters →`}</button>`) : ""}
+    </div>`;
+
+    let bodyHtml = "";
     if (hasBB && currentSubTab === "bx") {
       const bb = it.brandbook;
-      center.innerHTML = `
-        <div class="detail-sticky-title">
-          <span>${it.title} — BX</span>
-          <span class="slide-counter">Brand Book · ${bb.totalPages}p</span>
-        </div>
-        ${tabsHtml}
-        <div class="chapter-bar" aria-label="Brand book chapters">
+      bodyHtml = `
+        <div class="chapter-bar" aria-label="Brand book chapters" style="margin: 0 0 24px;">
           ${bb.chapters.map((c) => `<button type="button" data-jump="${c.id}">${c.label}</button>`).join("")}
         </div>
         <div class="bb-stack">
@@ -2053,88 +2514,113 @@ function openDetail(id, subTab = "overview") {
               <span class="bb-spread-no">${sec.label} · p.${sec.pages}</span>
             </div>`).join("")}
         </div>
-        <button type="button" class="bb-back-btn" data-subtab="overview">← Overview로 돌아가기</button>
-      `;
-      center.querySelectorAll("[data-jump]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = document.getElementById(`bb-${btn.dataset.jump}`);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
+        <button type="button" class="proj-ed-bb-bridge" data-subtab="overview">
+          <span>← Overview로 돌아가기</span>
+          <span class="sub">${it.slides.length} Plates</span>
+        </button>`;
     } else if (it.slides.length === 0 && it.relatedId) {
-      center.innerHTML = `
-        ${tabsHtml}
-        <div class="doc-sheet" style="padding:clamp(28px,6vw,56px) clamp(18px,3vw,32px);border:1px solid #e6e6e6;background:#fafafa;">
-          <p style="font-size:12px;color:#6e6e6e;margin-bottom:10px;letter-spacing:0.02em;">STRATEGY &amp; RESEARCH · PENDING PDF</p>
-          <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">${it.title}</h2>
-          <p style="word-break:keep-all;color:#333;max-width:48ch;margin-bottom:24px;">${it.summary}</p>
-          <button type="button" data-goto-related="${it.relatedId}" style="display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:#111111;color:#ffffff;font-size:13px;font-weight:500;">
+      bodyHtml = `
+        <div class="proj-ed-pending">
+          <p style="font-size:11.5px;color:#888888;letter-spacing:0.03em;">STRATEGY &amp; RESEARCH · PENDING PDF</p>
+          <p style="font-size:14px;color:#222222;max-width:54ch;line-height:1.65;word-break:keep-all;">${it.summary}</p>
+          <button type="button" data-goto-related="${it.relatedId}" style="display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:#111111;color:#ffffff;font-size:12.5px;font-weight:500;">
             ${it.relatedLabel || "→ 공간 디자인 결과물 보기"}
           </button>
         </div>
-      `;
-      const relBtn = center.querySelector("[data-goto-related]");
-      if (relBtn) relBtn.addEventListener("click", () => openDetail(relBtn.dataset.gotoRelated));
-    } else {
-      const bridgeHtml = hasBB ? `
-        <button type="button" class="bx-bridge" data-subtab="bx" aria-label="Open BX Brand Book (110 pages)">
-          <img src="${it.bxCover}" alt="${it.title} BX overview — click to view Brand Book" loading="lazy" />
-          <div class="bx-bridge-bar">
-            <span>BX · Brand Book 자세히 보기 →</span>
-            <span class="sub">${it.brandbook.totalPages}p · 6 Chapters</span>
-          </div>
-        </button>` : "";
-
-      center.innerHTML = `
-        <div class="detail-sticky-title">
-          <span>${it.title}</span>
-          <span class="slide-counter">${it.slides.length}${hasBB ? "+BX" : ""} plates</span>
+        <div class="proj-ed-foot-spec">
+          <div class="proj-ed-foot-spec-note">Project Specification</div>
+          ${specHtml}
+        </div>`;
+    } else if (it.id === "001") {
+      // Portrait hero split (gr-os architects reference) + curated plates
+      bodyHtml = `
+        <div class="proj-ed-hero-split">
+          ${buildPlateHtml(it.slides[0], `${it.title} — plate 1`, 0, it.slides.length, "Cover Plate", true)}
+          <div class="proj-ed-meta-col">${specHtml}</div>
         </div>
-        ${tabsHtml}
-        ${it.slides.map((src, idx) => `
-          <div class="slide-frame" data-idx="${idx}" title="Click to enlarge">
-            <img src="${src}" alt="${it.title} — plate ${idx+1}" loading="${idx < 2 ? "eager" : "lazy"}" />
-          </div>`).join("")}
-        ${bridgeHtml}
-      `;
-      center.querySelectorAll(".slide-frame").forEach((el) => {
-        el.addEventListener("click", () => openLightbox(it.slides, Number(el.dataset.idx)));
-      });
+        <div class="proj-ed-plates">
+          ${buildProjectPlatesLayout(it)}
+        </div>
+        ${hasBB ? `<button type="button" class="proj-ed-bb-bridge" data-subtab="bx">
+          <span>BX · Brand Book 자세히 보기 →</span>
+          <span class="sub">${it.brandbook.totalPages}p · 6 Chapters</span>
+        </button>` : ""}`;
+    } else {
+      // Full-bleed hero + meta strip (Creative Studio reference) + rhythmic pairs (Template.Systems / Studio Patina)
+      bodyHtml = `
+        <div class="proj-ed-row-full">
+          <button type="button" class="proj-ed-plate" data-idx="0" aria-label="${it.title} — plate 1 enlarge">
+            <img src="${it.slides[0]}" alt="${it.title} — plate 1" loading="eager" />
+          </button>
+          <div class="proj-ed-strip">
+            <div><strong>${it.title}</strong></div>
+            <div>${it.roles.join(", ")}</div>
+            <div class="s-right">${it.location} · ${it.year}</div>
+          </div>
+        </div>
+        <div class="proj-ed-plates" style="margin-top: clamp(16px, 2.2vw, 32px);">
+          ${buildProjectPlatesLayout(it)}
+        </div>
+        <div class="proj-ed-foot-spec">
+          <div class="proj-ed-foot-spec-note">Project Specification</div>
+          ${specHtml}
+        </div>`;
     }
 
-    center.querySelectorAll("[data-subtab]").forEach((btn) => {
-      btn.addEventListener("click", () => openDetail(it.id, btn.dataset.subtab));
-    });
-
-    const catBtns = it.category.map((c) => `<button type="button" data-tax="category" data-val="${c}">${c}</button>`).join(", ");
-    const toolBtns = it.tools.map((t) => `<button type="button" data-tax="tools" data-val="${t}">${t}</button>`).join(", ");
-    const bbSpec = hasBB
-      ? specRow("Brand Book", `<button type="button" class="spec-action" data-open-bx="1">${currentSubTab === "bx" ? "← Overview 보기" : `${it.brandbook.totalPages}p · 6 Chapters →`}</button>`)
-      : "";
-
-    right.innerHTML = `
-      <div class="spec-table">
-        ${specRow("Category", catBtns)}
-        ${specRow("Period", it.period)}
-        ${specRow("Role", it.roles.join(", "))}
-        ${specRow("Type", it.type)}
-        ${specRow("Location", it.location)}
-        ${specRow("Tools", toolBtns)}
-        ${bbSpec}
+    ed.innerHTML = `<article class="proj-ed">
+      <div class="proj-ed-top">
+        <div class="proj-ed-top-left">
+          <button type="button" class="back-arrow-btn" id="projBackBtn" aria-label="뒤로가기">←</button>
+          <span class="proj-ed-id">${it.id}</span>
+          <span class="proj-ed-title-sm">${it.title}</span>
+        </div>
+        <div class="proj-ed-cat-sm">${it.category.join(" · ")}</div>
+        <div class="proj-ed-top-right">
+          <span>${hasBB && currentSubTab === "bx" ? `${it.brandbook.totalPages}p` : `${it.slides.length} Plates`}</span>
+          <span>${it.year}</span>
+        </div>
       </div>
-      <p class="detail-summary">${it.summary}</p>
-      ${hasBB && currentSubTab === "bx" ? '<p class="detail-summary" style="margin-top:12px;border-top:0;padding-top:0;color:#6e6e6e;">브랜드북 전체 110페이지를 좌우 펼침(챕터별 9개 연속 스트립)으로 수록했습니다. 위 챕터 버튼으로 바로 이동할 수 있어요.</p>' : ""}
-    `;
-    right.querySelectorAll("[data-tax]").forEach((b) => {
+
+      <div class="proj-ed-lead">
+        <div class="proj-ed-lead-meta">
+          <h1 class="proj-ed-h1">${it.title}</h1>
+          <div class="proj-ed-sub">${it.subtitle}</div>
+          ${tabsHtml}
+        </div>
+        <p class="proj-ed-lead-text">${it.summary}</p>
+      </div>
+
+      ${bodyHtml}
+
+      <div class="proj-ed-foot-nav">
+        <button type="button" class="fn-left" data-step="-1">${prevIt ? `← ${prevIt.id} ${prevIt.title}` : "← Prev"}</button>
+        <button type="button" class="fn-mid" id="projIndexBtn">Index</button>
+        <button type="button" class="fn-right" data-step="1">${nextIt ? `${nextIt.id} ${nextIt.title} →` : "Next →"}</button>
+      </div>
+    </article>`;
+
+    const backBtn = ed.querySelector("#projBackBtn");
+    if (backBtn) backBtn.addEventListener("click", closeDetail);
+    const idxBtn = ed.querySelector("#projIndexBtn");
+    if (idxBtn) idxBtn.addEventListener("click", () => { closeDetail(); setPage("info"); });
+    ed.querySelectorAll("[data-step]").forEach((b) => {
+      b.addEventListener("click", () => stepDetail(Number(b.dataset.step)));
+    });
+    ed.querySelectorAll("[data-subtab]").forEach((b) => {
+      b.addEventListener("click", () => openDetail(it.id, b.dataset.subtab));
+    });
+    ed.querySelectorAll("[data-jump]").forEach((b) => {
       b.addEventListener("click", () => {
-        activeFilter = { key: b.dataset.tax, value: b.dataset.val };
-        setPage("projects");
+        const target = document.getElementById(`bb-${b.dataset.jump}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-    const bbBtn = right.querySelector("[data-open-bx]");
-    if (bbBtn) {
-      bbBtn.addEventListener("click", () => openDetail(it.id, currentSubTab === "bx" ? "overview" : "bx"));
-    }
+    ed.querySelectorAll("[data-goto-related]").forEach((b) => {
+      b.addEventListener("click", () => openDetail(b.dataset.gotoRelated));
+    });
+    ed.querySelectorAll(".proj-ed-plate[data-idx]").forEach((el) => {
+      el.addEventListener("click", () => openLightbox(it.slides, Number(el.dataset.idx)));
+    });
   } else if (it.kind === "cv") {
     const cvShell = $("#cvPdfShell");
     if (cvShell) {
@@ -2158,7 +2644,7 @@ function openDetail(id, subTab = "overview") {
                   <strong>Design studio PPM | 인턴</strong>
                   <span class="cv-am-meta">2025.07 - 2025. 12 (6개월)</span>
                 </div>
-                <div>
+                <div class="cv-am-desc-wrap">
                   <p class="cv-am-desc">현장 기사, 디자인 및 제작, 자재 발주, 도면 모델링 수정</p>
                 </div>
               </div>
@@ -2168,7 +2654,7 @@ function openDetail(id, subTab = "overview") {
                   <strong>국민대학교 공간디자인 학회 | 회장</strong>
                   <span class="cv-am-meta">2024.03 - 2025. 02 (12개월)</span>
                 </div>
-                <div>
+                <div class="cv-am-desc-wrap">
                   <p class="cv-am-desc">디자인 포럼 등 행사 기획/진행, 아카이빙 및 도록 제작</p>
                   <div class="cv-am-links">
                     <a class="cv-am-link" href="https://www.instagram.com/ksd_step/" target="_blank" rel="noopener noreferrer">Ig @ksd_step</a>
@@ -2181,7 +2667,7 @@ function openDetail(id, subTab = "overview") {
                   <strong>국민대학교 상상공방 | 관리자</strong>
                   <span class="cv-am-meta">2024.09 - 2025. 02 (6개월)</span>
                 </div>
-                <div>
+                <div class="cv-am-desc-wrap">
                   <p class="cv-am-desc">목공 장비 및 CNC, 레이저커팅기 기기 관리, 사용 보조</p>
                 </div>
               </div>
@@ -2191,7 +2677,7 @@ function openDetail(id, subTab = "overview") {
                   <strong>국립현대미술관 서울 | 전시 스탭</strong>
                   <span class="cv-am-meta">2023.08 (1개월)</span>
                 </div>
-                <div>
+                <div class="cv-am-desc-wrap">
                   <p class="cv-am-desc">«전자적 숲; 소진된 인간» 후니다킴 작가의 &lt;뉴타입 몸을 위한 명상 기구&gt; 체험 프로그램 진행</p>
                 </div>
               </div>
@@ -2201,7 +2687,7 @@ function openDetail(id, subTab = "overview") {
                   <strong>테이블오브컨텐츠 | 인턴</strong>
                   <span class="cv-am-meta">2023.02 - 2023.05 (4개월)</span>
                 </div>
-                <div>
+                <div class="cv-am-desc-wrap">
                   <p class="cv-am-desc">제품 (tea) 관련 컨텐츠 SNS 포스트 (기획 및 촬영)</p>
                   <div class="cv-am-links">
                     <a class="cv-am-link" href="https://www.instagram.com/tableofcontents.co.kr/" target="_blank" rel="noopener noreferrer">Ig @tableofcontents.co.kr</a>
@@ -2214,7 +2700,7 @@ function openDetail(id, subTab = "overview") {
                   <strong>도시식물 없이 살아도 괜찮을까?</strong>
                   <span class="cv-am-meta">2021.07 - 2021.10 (2개월)</span>
                 </div>
-                <div>
+                <div class="cv-am-desc-wrap">
                   <p class="cv-am-desc">성북 청년 지원사업으로 재개발 예정 지역의 식물을 기록 및 재식재하고 전시 (팀, 3인)</p>
                   <div class="cv-am-links">
                     <a class="cv-am-link" href="https://www.instagram.com/dosi_sikmul/" target="_blank" rel="noopener noreferrer">Ig @dosi_sikmul</a>
@@ -2239,44 +2725,57 @@ function openDetail(id, subTab = "overview") {
       if (backBtn) backBtn.addEventListener("click", closeDetail);
     }
   } else {
-    center.innerHTML = `
-      <div class="detail-sticky-title">
-        <span>Statement — Axis</span>
-        <span class="slide-counter">Essay</span>
+    ed.innerHTML = `<article class="proj-ed">
+      <div class="proj-ed-top">
+        <div class="proj-ed-top-left">
+          <button type="button" class="back-arrow-btn" id="essayBackBtn" aria-label="뒤로가기">←</button>
+          <span class="proj-ed-id">${it.id}</span>
+          <span class="proj-ed-title-sm">Statement — Axis</span>
+        </div>
+        <div class="proj-ed-cat-sm">Essay</div>
+        <div class="proj-ed-top-right"><span>2026</span></div>
       </div>
-      <div class="doc-media">
+      <div class="proj-ed-essay">
         <img src="assets/spin.jpg" alt="Figure skating spin marks on ice" />
+        <div class="proj-ed-essay-body">
+          <h2>흐르지 않고 남는 축</h2>
+          <p>취미로 피겨스케이팅을 꽤 오래 했습니다. 피겨의 스핀과 디자인은 참 닮아 있습니다. 스핀은 발끝부터 머리끝까지 하나의 축을 세워 미끄러운 얼음판 위를 회전하는 기술입니다.</p>
+          <p>처음에 축을 잘 세워 돈 스핀은 점점 가속이 붙고 얼음 위에 아름다운 원 자국을 남기지만, 축이 무너지면 느슨한 용수철 모양으로 흘러 점점 풀리는 회전을 하게 됩니다. 맨 처음 자신의 회전축을 찾아 돌기란 무척 어렵습니다. 심지어 좋은 스핀을 하다가도 코어를 제대로 잡지 않으면 금방 흐르는 스핀이 되어 버립니다.</p>
+          <p>디자인도 마찬가지라고 생각합니다. 모두 멋진 이미지를 만들어내지만 자세히 보면 흘러가는 것들이 많은 시대입니다. 그러나 축 없이 흐르는 것은 오래 남을 수 없습니다. 저는 그 축을 잘 읽고, 뾰족하게 다듬는 사람이고 싶습니다.</p>
+          <div class="proj-ed-spec-table" style="margin-top:28px;">
+            ${specRow("Title", "Axis of Design")}
+            ${specRow("Year", "2026")}
+            ${specRow("Keywords", "Context, Narrative, Core, Structure")}
+            ${specRow("Contact", '<a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>')}
+          </div>
+        </div>
       </div>
-      <div class="doc-sheet">
-        <h2>흐르지 않고 남는 축</h2>
-        <p>취미로 피겨스케이팅을 꽤 오래 했습니다. 피겨의 스핀과 디자인은 참 닮아 있습니다. 스핀은 발끝부터 머리끝까지 하나의 축을 세워 미끄러운 얼음판 위를 회전하는 기술입니다.</p>
-        <p>처음에 축을 잘 세워 돈 스핀은 점점 가속이 붙고 얼음 위에 아름다운 원 자국을 남기지만, 축이 무너지면 느슨한 용수철 모양으로 흘러 점점 풀리는 회전을 하게 됩니다. 맨 처음 자신의 회전축을 찾아 돌기란 무척 어렵습니다. 심지어 좋은 스핀을 하다가도 코어를 제대로 잡지 않으면 금방 흐르는 스핀이 되어 버립니다.</p>
-        <p>디자인도 마찬가지라고 생각합니다. 모두 멋진 이미지를 만들어내지만 자세히 보면 흘러가는 것들이 많은 시대입니다. 그러나 축 없이 흐르는 것은 오래 남을 수 없습니다. 저는 그 축을 잘 읽고, 뾰족하게 다듬는 사람이고 싶습니다.</p>
-      </div>
-    `;
-    right.innerHTML = `
-      <div class="spec-table">
-        ${specRow("Title", "Axis of Design")}
-        ${specRow("Year", "2026")}
-        ${specRow("Keywords", "Context, Narrative, Core, Structure")}
-        ${specRow("Contact", '<a href="mailto:hyewonshiin@gmail.com">hyewonshiin@gmail.com</a>')}
-      </div>
-    `;
+    </article>`;
+    const backBtn = ed.querySelector("#essayBackBtn");
+    if (backBtn) backBtn.addEventListener("click", closeDetail);
   }
 
   detailOverlay.classList.add("open");
   detailOverlay.setAttribute("aria-hidden", "false");
   detailOverlay.scrollTop = 0;
   document.body.style.overflow = "hidden";
-  history.replaceState(null, "", currentSubTab === "bx" ? `#${it.id}/bx` : `#${it.id}`);
+  history.replaceState(null, "", isCV ? "#cv" : (currentSubTab === "bx" ? `#${it.id}/bx` : `#${it.id}`));
 }
 
 function closeDetail() {
   detailOverlay.classList.remove("open");
   detailOverlay.setAttribute("aria-hidden", "true");
+  detailOverlay.classList.remove("is-cv");
   currentDetailId = null;
   if (!menuDrawer.classList.contains("open")) document.body.style.overflow = "";
-  history.replaceState(null, "", location.pathname + location.search);
+  $("#navProjectsBtn").classList.toggle("active", currentPage === "gallery");
+  $("#navInfoBtn").classList.toggle("active", currentPage === "info");
+  $("#navIndexBtn").classList.remove("active");
+  if (currentPage === "gallery") {
+    history.replaceState(null, "", location.pathname + location.search);
+  } else {
+    history.replaceState(null, "", `#${currentPage}`);
+  }
 }
 
 function stepDetail(dir) {
@@ -2304,18 +2803,23 @@ function closeLightbox() {
   lightbox.setAttribute("aria-hidden", "true");
 }
 
-/* Page Mode Switching (gallery | info | projects | index) */
+/* Page Mode Switching (Strictly 3 Pages: gallery | info | cv) */
 let currentPage = "gallery";
 function setPage(page) {
+  if (page === "projects" || page === "index") page = "info";
+  if (page === "cv") {
+    if (currentPage !== "gallery" && currentPage !== "info") currentPage = "info";
+    closeMenu();
+    openDetail("010");
+    return;
+  }
   currentPage = page;
   document.body.classList.toggle("mode-gallery", page === "gallery");
   document.body.classList.toggle("mode-info", page === "info");
-  document.body.classList.toggle("mode-work", page === "projects" || page === "index");
+  document.body.classList.remove("mode-work");
+  $("#navProjectsBtn").classList.toggle("active", page === "gallery");
   $("#navInfoBtn").classList.toggle("active", page === "info");
-  $("#navProjectsBtn").classList.toggle("active", page === "projects");
-  $("#navIndexBtn").classList.toggle("active", page === "index");
-  if (page === "projects") { currentView = "grid"; renderMain(); }
-  if (page === "index") { currentView = "list"; renderMain(); }
+  $("#navIndexBtn").classList.remove("active");
   closeMenu();
   closeDetail();
   window.scrollTo({ top: 0, behavior: "auto" });
@@ -2323,7 +2827,7 @@ function setPage(page) {
     history.replaceState(null, "", location.pathname + location.search);
     scheduleMobileCenter(true);
   } else {
-    history.replaceState(null, "", `#${page}`);
+    history.replaceState(null, "", "#info");
   }
 }
 
@@ -2425,28 +2929,44 @@ const CAPABILITIES = [
 
 function buildInfoCapabilities() {
   const host = $("#infoCapabilities");
+  const preview = $("#infoThumbPreview");
+  const previewImg = preview ? preview.querySelector("img") : null;
   if (!host) return;
-  const ul = document.createElement("ul");
-  ul.className = "info-list";
+  const wrap = document.createElement("div");
+  wrap.className = "info-cat-index";
   CAPABILITIES.forEach((cap) => {
-    const li = document.createElement("li");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "info-link-btn";
-    btn.innerHTML = `<span>${cap.label}</span><span class="meta-num">( ${cap.ids.length} )</span>`;
-    btn.addEventListener("click", () => {
-      if (cap.ids.length === 1) {
-        openDetail(cap.ids[0]);
-      } else {
-        activeFilter = { key: "ids", value: cap.label, ids: cap.ids };
-        setPage("projects");
-      }
+    const group = document.createElement("div");
+    group.className = "info-cat-group";
+    group.innerHTML = `<div class="info-cat-head"><strong>${cap.label}</strong><span>(${cap.ids.length})</span></div>`;
+    const ul = document.createElement("ul");
+    ul.className = "info-cat-list";
+    cap.ids.forEach((pid) => {
+      const it = ITEMS.find((x) => x.id === pid);
+      if (!it) return;
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "info-cat-btn";
+      btn.innerHTML = `<span class="p-no">${it.id}</span><span class="p-name">${it.title}</span><span class="p-yr">${it.year}</span>`;
+      btn.addEventListener("mouseenter", () => {
+        if (preview && previewImg && it.thumb) {
+          previewImg.src = it.thumb;
+          previewImg.alt = it.title;
+          preview.classList.add("show");
+        }
+      });
+      btn.addEventListener("mouseleave", () => {
+        if (preview) preview.classList.remove("show");
+      });
+      btn.addEventListener("click", () => openDetail(it.id));
+      li.appendChild(btn);
+      ul.appendChild(li);
     });
-    li.appendChild(btn);
-    ul.appendChild(li);
+    group.appendChild(ul);
+    wrap.appendChild(group);
   });
   host.innerHTML = "";
-  host.appendChild(ul);
+  host.appendChild(wrap);
 }
 
 /* Tracing Paper Ghost Info Preview underneath Gallery (tactile vellum + fingertip spotlight) */
@@ -2493,17 +3013,14 @@ galleryEl.addEventListener("click", (e) => {
   setPage("info");
 });
 $("#navInfoBtn").addEventListener("click", () => setPage("info"));
-$("#navProjectsBtn").addEventListener("click", () => { activeFilter = null; setPage("projects"); });
-$("#navIndexBtn").addEventListener("click", () => { activeFilter = null; setPage("index"); });
+$("#navProjectsBtn").addEventListener("click", () => setPage("gallery"));
+$("#navIndexBtn").addEventListener("click", () => setPage("cv"));
 $("#infoReadCvBtn").addEventListener("click", () => openDetail("010"));
 $("#infoCvBtn").addEventListener("click", () => openDetail("010"));
 $("#infoStatementBtn").addEventListener("click", () => openDetail("011"));
 $("#clearFilterBtn").addEventListener("click", () => { activeFilter = null; renderMain(); });
-$("#gridModeBtn").addEventListener("click", () => { currentPage = "projects"; $("#navProjectsBtn").classList.add("active"); $("#navIndexBtn").classList.remove("active"); currentView = "grid"; renderMain(); });
-$("#listModeBtn").addEventListener("click", () => { currentPage = "index"; $("#navIndexBtn").classList.add("active"); $("#navProjectsBtn").classList.remove("active"); currentView = "list"; renderMain(); });
-$("#detailEsc").addEventListener("click", closeDetail);
-$("#prevProjBtn").addEventListener("click", () => stepDetail(-1));
-$("#nextProjBtn").addEventListener("click", () => stepDetail(1));
+$("#gridModeBtn").addEventListener("click", () => { setPage("info"); });
+$("#listModeBtn").addEventListener("click", () => { setPage("info"); });
 $("#lbClose").addEventListener("click", closeLightbox);
 $("#lbPrev").addEventListener("click", () => { lbIndex = (lbIndex - 1 + lbSlides.length) % lbSlides.length; updateLightbox(); });
 $("#lbNext").addEventListener("click", () => { lbIndex = (lbIndex + 1) % lbSlides.length; updateLightbox(); });
@@ -2537,10 +3054,13 @@ renderMain();
 scheduleMobileCenter(false);
 window.addEventListener("load", () => scheduleMobileCenter(false));
 window.addEventListener("pageshow", () => { mobileRibbonUserScrolled = false; scheduleMobileCenter(true); });
-// Deep link support (#info, #projects, #index, #001 ~ #011, #001/bx)
+// Deep link support (#info, #cv, #001 ~ #011, #001/bx)
 const initParts = location.hash.replace("#", "").split("/");
 if (initParts[0] === "info" || initParts[0] === "projects" || initParts[0] === "index") {
-  setPage(initParts[0]);
+  setPage("info");
+} else if (initParts[0] === "cv") {
+  setPage("info");
+  openDetail("010");
 } else if (ITEMS.some((x) => x.id === initParts[0])) {
   openDetail(initParts[0], initParts[1] === "bx" ? "bx" : "overview");
 }
