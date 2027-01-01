@@ -708,45 +708,27 @@
     white-space: nowrap;
   }
   .proj-ed-lead {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 18px clamp(24px, 3.2vw, 56px);
-    align-items: end;
-    padding: clamp(28px, 5vh, 56px) 0 clamp(24px, 4vh, 44px);
-  }
-  .proj-ed-lead-meta {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     gap: 12px;
+    padding: clamp(22px, 3.6vh, 38px) 0 clamp(18px, 3vh, 30px);
   }
-  .proj-ed-h1 {
-    font-size: clamp(22px, 2.2vw, 30px);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    color: #111111;
-  }
-  .proj-ed-sub {
+  .proj-ed-lead-cat {
     font-size: 13px;
     font-weight: 400;
-    font-style: italic;
-    color: #6e6e6e;
+    color: #888888;
+    letter-spacing: -0.01em;
     line-height: 1.4;
-  }
-  .proj-ed-lead-text {
-    font-size: clamp(14px, 1.35vw, 18px);
-    font-weight: 400;
-    line-height: 1.58;
-    letter-spacing: -0.015em;
-    color: #111111;
-    word-break: keep-all;
-    max-width: 56ch;
   }
   .proj-ed-tabs {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 14px;
-    margin-top: 4px;
+    margin-top: 2px;
   }
   .proj-ed-tab {
     font-size: 12px;
@@ -2602,19 +2584,15 @@ function openDetail(id, subTab = "overview") {
           <span class="proj-ed-id">${it.id}</span>
           <span class="proj-ed-title-sm">${it.title}</span>
         </div>
-        <div class="proj-ed-cat-sm">${it.category.join(" · ")}</div>
+        <div class="proj-ed-cat-sm"></div>
         <div class="proj-ed-top-right">
           <span>${hasBB && currentSubTab === "bx" ? `${it.brandbook.totalPages}p` : it.year}</span>
         </div>
       </div>
 
       <div class="proj-ed-lead">
-        <div class="proj-ed-lead-meta">
-          <h1 class="proj-ed-h1">${it.title}</h1>
-          <div class="proj-ed-sub">${it.subtitle}</div>
-          ${tabsHtml}
-        </div>
-        <p class="proj-ed-lead-text">${it.summary}</p>
+        <div class="proj-ed-lead-cat">${it.category.join(" · ")}</div>
+        ${tabsHtml}
       </div>
 
       ${bodyHtml}
