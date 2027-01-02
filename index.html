@@ -2069,6 +2069,7 @@
   </div>
 
 <script src="assets/thumbs.js?v=ed16"></script>
+<script src="assets/extra.js?v=ed19"></script>
 <script>
 const ITEMS = [
   {
@@ -2264,7 +2265,7 @@ const ITEMS = [
     location: "Community Branding",
     tools: ["Procreate"],
     thumb: RIBBON_THUMBS.t12,
-    slides: Array.from({length: 4}, (_, i) => `assets/p12_${String(i+1).padStart(2,"0")}.jpg`),
+    slides: P12_SLIDES,
     summary: "글쓰기의 사유와 감각을 시각화한 룩앤필 디자인을 통해 커뮤니티 정체성을 구축한 필사 모임 집단 ‘사각(寫刻)’의 브랜드 아이덴티티 작업입니다. 종이와 필기구의 마찰 소리, 마음에 새기는 행위에서 출발해 로고·서체·패턴을 손글씨의 결로 전개했습니다."
   },
   {
@@ -2330,6 +2331,22 @@ const ITEMS = [
     thumb: P16_SLIDES[10],
     slides: P16_SLIDES,
     summary: "‘매일 반복하는 경험과 시간이 나를 만든다’는 출발점에서 배설 공간·목욕 공간·테라스를 다시점·유기체적 구조로 재구성한 공간 프로젝트입니다. 바람·비·햇빛에 따라 변하는 벽의 각도를 통해 매번 다른 자연을 내부로 끌어들이며, 파이널 핀업북 기록까지 함께 수록했습니다."
+  },
+  {
+    id: "017",
+    kind: "project",
+    title: "Spiralis",
+    subtitle: "Hangul Typography & Brand Identity",
+    year: "2022",
+    period: "2022",
+    category: ["Branding & Visual"],
+    roles: ["Hangul Typography", "Brand Identity", "Object"],
+    type: "Individual",
+    location: "",
+    tools: ["Illustrator"],
+    thumb: P17_SLIDES[0],
+    slides: P17_SLIDES,
+    summary: "끝이 둥글게 말리며 자라는 식물 알부카 스피랄리스(Albuca spiralis)의 탄성과 곡선에서 출발한 한글 레터링·아이덴티티 작업입니다. 5단계 굵기 변주 벡터(0.5–2.0pt)와 번지는 원형 오라·보색 아웃라인 컬러 시스템을 바탕으로 스티커와 투명 반구 문진 실물로 확장했습니다."
   },
   {
     id: "010",
@@ -2927,7 +2944,7 @@ const RIBBON_SLOTS = [
   { id: "012", src: RIBBON_THUMBS.t12, col: 11, row: 2, cls: "shape-wide" },
   // Row 3 (cols 1..12)
   { id: "013", src: "assets/p13_04.jpg", col: 5, row: 3, cls: "shape-wide top-align" },
-  { id: "ph-spiralis", placeholder: true, label: "스피랄리스 타이포", cat: "Visual Design", col: 10, row: 3, cls: "top-align" }
+  { id: "017", src: P17_SLIDES[0], col: 10, row: 3, cls: "shape-wide top-align" }
 ];
 
 function buildRibbonGallery() {
@@ -3023,7 +3040,7 @@ const CAPABILITIES = [
     { id: "009" },
     { id: "012" },
     { id: "013" },
-    { no: "—", title: "스피랄리스 타이포", year: "예정" }
+    { id: "017" }
   ]},
   { label: "Furniture & Objet", ids: ["004", "005", "006", "008", "015"] }, // 졸업전시 모듈, 마주 앉다, POSTURE REVEALS ATTITUDE, 아이웨어, light up & down
   { label: "Artisan", mixed: [                                     // 수작업·물성·판화, Patina
