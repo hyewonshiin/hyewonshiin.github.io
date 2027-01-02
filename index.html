@@ -430,7 +430,7 @@
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
-    padding: max(22px, env(safe-area-inset-top)) clamp(22px, 3vw, 44px) max(26px, env(safe-area-inset-bottom));
+    padding: 0 clamp(22px, 3vw, 44px) max(26px, env(safe-area-inset-bottom));
     flex-direction: column;
     justify-content: space-between;
     background: #ffffff;
@@ -440,9 +440,16 @@
     display: flex;
   }
   .cv-pdf-head {
+    position: sticky;
+    top: 0;
+    z-index: 25;
     display: flex;
     align-items: center;
-    margin-bottom: clamp(20px, 3.2vh, 36px);
+    padding: max(18px, env(safe-area-inset-top)) 0 12px;
+    margin-bottom: clamp(12px, 2.2vh, 24px);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   .cv-am-grid {
     display: grid;
@@ -634,13 +641,24 @@
     width: 100%;
     max-width: 1440px;
     margin: 0 auto;
-    padding: max(18px, env(safe-area-inset-top)) clamp(16px, 2.4vw, 36px) max(32px, env(safe-area-inset-bottom));
+    padding: 0 clamp(16px, 2.4vw, 36px) max(32px, env(safe-area-inset-bottom));
     color: #111111;
     background: #ffffff;
   }
   .proj-ed.proj-ed-narrow .proj-ed-stream {
     max-width: 1150px;
     margin: 0 auto;
+  }
+  .proj-ed.proj-ed-pair .proj-ed-stream {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    align-items: start;
+  }
+  .proj-ed.proj-ed-pair .proj-ed-stream .proj-ed-plate:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
   }
   .proj-ed-stream {
     display: flex;
@@ -665,12 +683,18 @@
     height: auto;
   }
   .proj-ed-top {
+    position: sticky;
+    top: 0;
+    z-index: 25;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
     align-items: center;
     gap: 12px 24px;
-    padding-bottom: 18px;
+    padding: max(16px, env(safe-area-inset-top)) 0 14px;
     border-bottom: 1px solid #ededed;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     font-size: 12px;
     letter-spacing: -0.005em;
   }
@@ -2628,7 +2652,7 @@ function openDetail(id, subTab = "overview") {
         </div>`;
     }
 
-    ed.innerHTML = `<article class="proj-ed${it.id === "001" ? " proj-ed-narrow" : ""}">
+    ed.innerHTML = `<article class="proj-ed${it.id === "001" ? " proj-ed-narrow" : ""}${it.id === "015" ? " proj-ed-pair" : ""}">
       <div class="proj-ed-top">
         <div class="proj-ed-top-left">
           <button type="button" class="back-arrow-btn" id="projBackBtn" aria-label="뒤로가기">←</button>
